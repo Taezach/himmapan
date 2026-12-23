@@ -1387,8 +1387,58 @@ const getDb=()=>dbp||(dbp=window.claude&&window.claude.use?window.claude.use('db
 try{pid=sessionStorage.getItem('pid')}catch(e){}
 if(!pid){pid=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('pid',pid)}catch(e){}}
 const DENIED='เข้าออนไลน์ไม่ได้ บัญชีนี้อาจยังไม่มีสิทธิ์แก้ไขหน้าเกม ให้เจ้าของเกมแชร์สิทธิ์ให้ก่อน';
+/* ---- direct phone-to-phone rooms (for the self-hosted page, where there is no shared database) ---- */
+const P2P='himmapan-pvp-';
+let peerLib;
+const loadPeer=()=>window.Peer?Promise.resolve():peerLib||(peerLib=new Promise((ok,no)=>{
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+  s.onload=ok;s.onerror=()=>{peerLib=null;s.remove();no()};document.head.append(s);
+}));
+async function p2pRoom(seat,code,fair){
+  leavePvp();
+  const M=match={seat,names:seat?['คู่แข่ง','คุณ']:['คุณ','คู่แข่ง'],title:'ห้อง '+code,state:null,bot:false};
+  window.pvpOn=true;
+  let peer,conn,wait_,gone=false;
+  const fail=msg=>{if(match!==M)return;const over=M.state&&M.state.winner>=0;if(over)return;leavePvp();pvpMenu(msg)};
+  M.leave=()=>{gone=true;clearTimeout(wait_);try{if(conn&&conn.open)conn.send({t:'bye'})}catch(e){}setTimeout(()=>{try{peer&&peer.destroy()}catch(e){}},300)};
+  const cancel=btn('<strong>ยกเลิก</strong>',()=>{leavePvp();pvpMenu()});
+  screen('ห้อง '+code,seat?'กำลังเข้าห้อง…':'บอกรหัส '+code+' ให้เพื่อน แล้วเปิดหน้านี้ค้างไว้จนเพื่อนเข้าห้อง',[cancel]);
+  try{await loadPeer()}catch(e){return fail('โหลดระบบออนไลน์ไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่')}
+  if(match!==M||gone)return;
+  const send=m=>{if(!conn||!conn.open)throw new Error('closed');conn.send(m)};
+  M.send=async s=>send({t:'state',s:JSON.stringify(s)});
+  function wire(c){
+    conn=c;
+    c.on('data',d=>{
+      if(match!==M||!d)return;
+      if(d.t==='bye')return fail('คู่แข่งออกจากห้องแล้ว');
+      if(d.t==='join'&&!seat&&!M.state){
+        const s=newMatch(myTeam(),d.team,fair);if(!s.p[1].team.length)return;
+        M.state=s;send({t:'state',s:JSON.stringify(s)});return renderPvp(false);
+      }
+      if(d.t==='state'){
+        const s=readState(d.s);if(!s)return;
+        /* only accept the next move, and only when it is the other player's turn */
+        if(M.state?(s.n!==M.state.n+1||M.state.turn===seat):!seat)return;
+        clearTimeout(wait_);const first=!M.state;M.state=s;M.stale=false;renderPvp(!first);
+      }
+    });
+    c.on('close',()=>fail('คู่แข่งหลุดจากห้อง'));
+    c.on('error',()=>fail('การเชื่อมต่อหลุด ลองใหม่อีกครั้ง'));
+  }
+  peer=seat?new Peer():new Peer(P2P+code);
+  peer.on('error',e=>{
+    if(e.type==='unavailable-id'&&!seat){leavePvp();return p2pRoom(0,String(rnd(1000,9999)),fair)}
+    fail(e.type==='peer-unavailable'?'ไม่พบห้อง '+code+' เช็กรหัส และให้เพื่อนเปิดหน้าห้องค้างไว้':'เชื่อมต่อไม่ได้ ลองใหม่ หรือให้ทั้งสองเครื่องใช้ Wi-Fi เดียวกัน');
+  });
+  peer.on('disconnected',()=>{if(!gone&&!peer.destroyed)setTimeout(()=>{try{!gone&&peer.reconnect()}catch(e){}},1000)});
+  if(seat){
+    peer.on('open',()=>{if(conn)return;const c=peer.connect(P2P+code,{reliable:true});wire(c);c.on('open',()=>c.send({t:'join',team:myTeam()}))});
+    wait_=setTimeout(()=>fail('เข้าห้องไม่สำเร็จ ลองใหม่ หรือให้ทั้งสองเครื่องใช้ Wi-Fi เดียวกัน'),20000);
+  }else peer.on('connection',c=>{if(conn&&conn.open)return c.close();wire(c)});
+}
 async function hostRoom(fair){
-  const db=await getDb();if(!db)return pvpMenu('หน้านี้ยังเล่นออนไลน์ไม่ได้ (ต้องเข้าสู่ระบบและได้รับสิทธิ์)');
+  const db=await getDb();if(!db)return window.claude?pvpMenu('หน้านี้ยังเล่นออนไลน์ไม่ได้ (ต้องเข้าสู่ระบบและได้รับสิทธิ์)'):p2pRoom(0,String(rnd(1000,9999)),fair);
   try{
     const code=String(rnd(1000,9999)),ref=db.doc('rooms/'+code);
     if((await ref.get()).exists&&Date.now()-(await ref.get()).data().t<36e5)return hostRoom(fair);
@@ -1397,7 +1447,7 @@ async function hostRoom(fair){
   }catch(e){pvpMenu(DENIED)}
 }
 async function joinRoom(code){
-  const db=await getDb();if(!db)return pvpMenu('หน้านี้ยังเล่นออนไลน์ไม่ได้');
+  const db=await getDb();if(!db)return window.claude?pvpMenu('หน้านี้ยังเล่นออนไลน์ไม่ได้'):p2pRoom(1,code);
   try{
     const ref=db.doc('rooms/'+code),lease=await ref.acquire({holder:pid,ttlMs:5000});
     if(!lease.acquired)return pvpMenu('มีคนกำลังเข้าห้องนี้อยู่');
@@ -1456,7 +1506,7 @@ function pvpMenu(note){
     backBtn()]);
   getDb().then(async db=>{
     if(!status.isConnected)return;
-    if(!db){status.textContent='ออนไลน์ใช้ไม่ได้ในหน้านี้ · โหมดด้านล่างยังเล่นได้';return}
+    if(!db){status.textContent=window.claude?'ออนไลน์ใช้ไม่ได้ในหน้านี้ · โหมดด้านล่างยังเล่นได้':'คนหนึ่งกดสร้างห้อง อีกคนใส่รหัสแล้วกดเข้าตามรหัส';return}
     try{
       const q=await db.collection('rooms').where('status','==','wait').limit(20).get();
       const open=q.docs.filter(d=>Date.now()-d.data().t<6e5&&d.data().host!==pid&&/^\d{4}$/.test(d.id));
