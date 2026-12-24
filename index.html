@@ -11186,6 +11186,7 @@ async function lose(){sfx('down');
     return screen('เลือกตัวต่อไป','ศัตรู: '+ELS[f.el]+' '+f.name,alive.map(u=>btn(`<strong>${ELS[u.el]} ${u.name}</strong><span>ชีวิต ${u.hp}/${u.max}</span>`,()=>pick(u))))||($('over').dataset.auto='pick');
   }
   save.gems+=40;persist();
+  busy=false;draw();
   screen('พ่ายแพ้…',dg.name+' ชั้น '+(level+1)+' · ได้ 💎 40 ปลอบใจ',[btn('<strong>ลองใหม่</strong>',start),btn('<strong>⚒️ อัปอาวุธ</strong>',weaponMenu),btn('<strong>🎒 จัดทีม / กาชา</strong>',teamMenu),btn('<strong>🗺️ เปลี่ยนดันเจียน</strong>',dungeonMenu),townBtn()]);
 }
 async function win(){sfx('win');
@@ -11198,6 +11199,7 @@ async function win(){sfx('win');
   const last=!dg.endless&&level===dg.foes.length-1;
   if(last)got.push(...gain(luckRw(boost(dg.clear))).map(t=>'โบนัส '+t));
   persist();
+  if(last){busy=false;draw()}
   if(last)return screen('เคลียร์ดันเจียน! 🏆',dg.name+' · ได้ '+got.join(' · '),[btn('<strong>ลงอีกรอบ</strong>',start),btn('<strong>⚒️ อัปอาวุธ</strong>',weaponMenu),btn('<strong>🎒 จัดทีม / กาชา</strong>',teamMenu),btn('<strong>🗺️ เปลี่ยนดันเจียน</strong>',dungeonMenu),townBtn()]);
   if(h.hp<=0)h=team.find(u=>u.hp>0);
   team.forEach(u=>u.hp=Math.min(u.max,u.hp+Math.round(u.max*(u.hp>0?.4:.3))));
@@ -12594,6 +12596,7 @@ $('b-ny').onclick=()=>{if(!busy)nyMenu()};
 $('b-ny').hidden=!nyOn();
 skin($('b-ny'));
 {const festTown=goTown;goTown=function(...a){festTown.apply(this,a);luckBtn();$('b-ny').hidden=!nyOn()}}
+{const freeTown=goTown;goTown=function(...a){busy=false;['town','dg','team','wp','pvp'].forEach(k=>$('n-'+k).disabled=false);return freeTown.apply(this,a)}}
 start();goTown();syncClaims();
 booted=true;questBadge();luckBtn();
 (async()=>{if(!save.tut)await tourTown();if(!daily().got&&inTown&&$('over').hidden)questMenu()})();
