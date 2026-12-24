@@ -401,6 +401,14 @@ button#b-ult,button#b-skill{display:flex;flex-direction:column;justify-content:c
 .skband img{position:relative;width:126px;height:139px;image-rendering:pixelated;animation:dashin .35s .08s backwards}
 .skband div{position:relative;text-align:left;text-shadow:3px 3px 0 #000;color:#fff;animation:dashin .35s .15s backwards}.skband b{display:block;font-size:30px}
 @keyframes band_{from{transform:rotate(-5deg) scaleY(0)}}@keyframes dashin{from{translate:-80vw 0}}
+.talk{position:fixed;inset:0;z-index:15;background:linear-gradient(#0006,#100408f2 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 24px);cursor:pointer}
+.talk .skip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;--c1:#2b1a13}
+.talk .who{height:250px;display:flex;align-items:flex-end}.talk .who img{width:220px;height:242px;object-fit:contain;image-rendering:pixelated}.talk .who img.foe{margin-left:auto}
+.talk .say{background:#1a0f08;border:3px solid #e8b549;padding:10px 14px;min-height:132px;color:#fff;text-align:left}.talk b{color:#ffd75a;font-size:17px}.talk p{margin:4px 0;font-size:17px;line-height:1.6;color:#fff;text-align:left}.talk small{display:block;text-align:right;opacity:.6}
+.path{display:flex;flex-direction:column;gap:14px}.node{display:flex;align-items:center;gap:10px;text-align:left;width:86%;position:relative;--c1:#2b1a13}.node:nth-child(even){align-self:flex-end}
+.node:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-15px;height:14px;border-left:4px dotted #e8b549}
+.node i{font-style:normal;font-size:22px;font-weight:800;min-width:36px;text-align:center}.node div{min-width:0}.node span{display:block}.node.now{--c1:#8f4d10;animation:throb 1.4s ease-in-out infinite}.node.boss{--c1:#5a1020}.node:disabled{opacity:.45}
+.syn{border:2px dashed var(--line);padding:6px;text-align:center}.syn strong{display:block;color:#ffd75a}.syn.on{border-style:solid;border-color:#ffd75a}
 </style>
 <main>
 <header><h1>ศึกป่าหิมพานต์</h1><div id="dots"></div><div id="wallet" aria-label="ทรัพยากร" style="width:100%"></div></header>
@@ -1396,7 +1404,7 @@ function makeUnit(id){
   o.apply(u);const w=wep(save.eq[id]);if(w){u.bonus+=wAtk(w);wdef(w.id).apply(u)}const extra=(save.own[id]||1)-1;u.bonus+=extra*5;u.max+=extra*18;if(extra>=3)u.crit+=.05;if(extra>=5){u.armor+=3;u.bonus+=8}const v=formOf(id);if(v){u.bonus+=Math.round((14+u.bonus)*VAR[v].boost);u.max=Math.round(u.max*(1+VAR[v].boost));u.name=VAR[v].name+' '+u.name}applyLv(u,id);u.hp=u.max;pot+=u.pot;return u;
 }
 function start(){
-  run++;tier=save.diff;pot=3+(save.bag||0);team=save.team.filter(id=>save.own[id]&&hero(id)).slice(0,3).map(makeUnit);
+  run++;tier=dg.story?0:save.diff;pot=3+(save.bag||0);team=save.team.filter(id=>save.own[id]&&hero(id)).slice(0,3).map(makeUnit);
   if(!team.length)team=[makeUnit('ton')];
   save.team=team.map(u=>u.id);
   level=0;owned=[];rerolls=2;h=team[0];builtSig=sig();inTown=false;$('n-town').classList.remove('on');$('over').hidden=true;document.querySelector('main').classList.remove('intown');fight();
@@ -1406,7 +1414,7 @@ const MODES=[{name:'ปกติ',hp:1,atk:1,rw:1},{name:'โหด',hp:1.9,atk:
 let tier=1;
 const boost=r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k,Math.round(v*MODES[tier].rw)]));
 function fight(){
-  const b=FOES[dg.foes[level%dg.foes.length]],n=team.length-1,m=dg.endless?1+level*.18:dg.scale,boss=dg.endless?level%5===4:level===dg.foes.length-1,hp=Math.round(b.hp*m*(1+.3*n)*HARD.hp*MODES[tier].hp*(boss?2.4:1));
+  const b=FOES[dg.foes[level%dg.foes.length]],n=team.length-1,m=dg.endless?1+level*.18:dg.scale,boss=dg.endless?level%5===4:level===dg.foes.length-1&&(!dg.story||dg.story.i===4),hp=Math.round(b.hp*m*(1+.3*n)*HARD.hp*MODES[tier].hp*(boss?2.4:1));
   f={...b,hp,max:hp,atk:b.atk.map(v=>Math.round(v*m*(1+.1*n)*HARD.atk*MODES[tier].atk*(boss?1.2:1))),heavy:Math.round(b.heavy*m*(1+.1*n)*HARD.atk*MODES[tier].atk*(boss?1.2:1)),boss,rage:false,turn:0};
   team.forEach(u=>{u.poison=0;u.mp=Math.min(5,u.startMp)});busy=false;
   if(h.hp<=0)h=team.find(u=>u.hp>0);
@@ -11247,7 +11255,7 @@ function choose(){
   act(h.mp>=h.cost?'big':'atk');
 }
 setInterval(()=>{
-  if(!auto||inTown||document.querySelector('.ult,.cut,.rs,.pk,.bx,.vx,.lx,.sk'))return autoWait=0;
+  if(!auto||inTown||document.querySelector('.ult,.cut,.rs,.pk,.bx,.vx,.lx,.sk,.talk'))return autoWait=0;
   const over=$('over');
   if(!over.hidden){
     const kind=over.dataset.auto;if(!kind||++autoWait<4)return;
@@ -11279,7 +11287,7 @@ function healSave(){
 }
 healSave();
 function recover(){
-  summoning=false;document.querySelectorAll('.cut,.ult,.flash,.rs,.pk,.bx,.vx,.dx,.lx,.sk,.wipe').forEach(e=>e.remove());
+  summoning=false;document.querySelectorAll('.cut,.ult,.flash,.rs,.pk,.bx,.vx,.dx,.lx,.sk,.talk,.wipe').forEach(e=>e.remove());
   if(typeof auto!=='undefined'&&auto){auto=false;tools()}
   if(busy){busy=false;try{draw()}catch(e){}}
   if(!$('over').hidden&&!$('box').querySelector('button'))$('box').append(btn('<strong>กลับ</strong>',closeMenu));
@@ -12066,6 +12074,133 @@ const choose0=choose;
 choose=function(){
   if(!h.cd&&h.ult<100&&(h.el!=='water'||team.some(u=>u.hp>0&&u.hp<u.max*.7)))return useSkill();
   choose0();
+};
+/* ===== adventure mode: five chapters of five stages, told in short scenes ===== */
+/* speakers: hero id, 'm:<monster>', or '' for the narrator */
+const CHAPTERS=[
+ {name:'ป่าต้องคำสาป',wx:'story',tint:'none',scale:.75,pool:[0,5,7],mid:1,boss:1,bossName:'เสือสมิงเฒ่า',
+  intro:[['','คืนหนึ่ง ดวงแก้วแห่งหิมพานต์ถูกขโมยไป ป่าทั้งป่าเริ่มคลุ้มคลั่ง'],['ton','ลิงพวกนั้นตาแดงก่ำ… ปกติมันไม่ดุแบบนี้'],['plew','งั้นก็ตีให้ได้สติ แล้วค่อยถามว่าใครทำ!'],['tara','ใจเย็น ๆ ก่อนสิเปลว ไปด้วยกันนะ']],
+  pre:[['m:tiger','กลิ่นมนุษย์… ไม่มีใครได้ผ่านป่าของข้า'],['ton','เราแค่จะตามดวงแก้วคืนมา'],['m:tiger','ดวงแก้วรึ หึ ๆ ชนะข้าให้ได้ก่อน!']],
+  end:[['m:tiger','พอแล้ว… ยักษ์จากเหมืองผลึกเป็นคนเอาแก้วผ่านไป'],['plew','เหมืองผลึกสินะ ไปกันเลย!']]},
+ {name:'เหมืองผลึกใต้พิภพ',wx:'mine',tint:'hue-rotate(150deg) brightness(.8)',scale:1.1,pool:[5,6,7],mid:6,boss:4,bossName:'ยักษ์เฝ้าเหมือง',
+  intro:[['','ใต้ภูเขา ผลึกเรืองแสงส่องทางลงไปลึกไม่รู้จบ'],['tara','ได้ยินไหม เหมือนมีอะไรหนัก ๆ เดินอยู่'],['ton','โกเลมตื่นแล้ว ระวังตัว!']],
+  pre:[['m:yak','แก้วดวงนั้นข้าส่งให้พญานาคไปแล้ว'],['plew','ทำไมต้องช่วยคนร้ายด้วย!'],['m:yak','เพราะผู้สั่ง… น่ากลัวกว่าพวกเจ้าหลายเท่า']],
+  end:[['m:yak','จงไปที่ธารบาดาล… แล้วอย่าดื่มน้ำที่นั่น'],['tara','ขอบคุณนะ เจ้าเองก็ไม่อยากทำใช่ไหม']]},
+ {name:'ธารบาดาลนาคา',wx:'deep',tint:'hue-rotate(60deg)',scale:1.5,pool:[3,8,7],mid:3,boss:3,bossName:'พญานาคเจ็ดพิษ',
+  intro:[['','สายน้ำสีมรกตไหลย้อนขึ้นฟ้า กลิ่นพิษจาง ๆ ลอยมา'],['tara','น้ำนี้ร้องไห้อยู่… มันถูกทำให้เป็นพิษ'],['ton','พกยาไว้ให้พอ']],
+  pre:[['m:naga','เด็กน้อยทั้งสาม มาตายถึงที่เชียว'],['ton','คืนดวงแก้วมา'],['m:naga','สายไปแล้ว ครุฑเพลิงคาบมันขึ้นฟ้าไปแล้ว']],
+  end:[['','พิษจางหาย น้ำกลับใสอีกครั้ง'],['m:naga','ข้าถูกครอบงำ… เงาดำในยมโลกกำลังรวบรวมแสงทั้งหมด'],['plew','เงาดำ? ได้ ตามไปให้สุด!']]},
+ {name:'ผาครุฑเสียดฟ้า',wx:'sky',tint:'hue-rotate(-40deg) saturate(1.3)',scale:1.95,pool:[2,1,9],mid:9,boss:2,bossName:'ครุฑเพลิงคลั่ง',
+  intro:[['','เหนือเมฆ ลมแรงจนแทบยืนไม่อยู่'],['plew','สูงชะมัด อย่ามองลงไปนะ'],['tara','มองไปแล้ว…']],
+  pre:[['m:garuda','ผู้ใดกล้าย่างเหยียบรังข้า!'],['ton','ดวงตาเจ้าเป็นสีเดียวกับพวกที่ถูกครอบงำ'],['m:garuda','หุบปาก! จงไหม้เป็นเถ้าไปซะ']],
+  end:[['m:garuda','ข้า… ทำอะไรลงไป'],['m:garuda','ประตูยมโลกเปิดอยู่ ขึ้นหลังข้า ข้าจะไปส่ง']]},
+ {name:'บัลลังก์โลกันตร์',wx:'hell',tint:'hue-rotate(95deg) brightness(.65) saturate(1.6)',scale:2.4,pool:[5,9,8,4],mid:9,boss:10,bossName:'พญามารผู้กลืนแสง',
+  intro:[['','ยมโลก ที่ซึ่งไม่มีดวงอาทิตย์ มีเพียงไฟสีเลือด'],['tara','ดวงแก้วอยู่ข้างใน… ฉันรู้สึกได้'],['ton','มาถึงขนาดนี้แล้ว ไม่มีถอย']],
+  pre:[['m:demon','แสงของหิมพานต์ช่างอร่อยนัก'],['plew','คายออกมาเดี๋ยวนี้!'],['ton','พวกเราไม่ได้มาคนเดียว ทุกคนในป่าฝากมาด้วย'],['m:demon','งั้นข้าจะกลืนความหวังของพวกมันไปด้วย!']],
+  end:[['','ดวงแก้วลอยกลับสู่ฟ้า แสงอุ่นแผ่ไปทั่วหิมพานต์'],['tara','ฟังสิ… ป่ากำลังร้องเพลง'],['plew','จบแล้วใช่ไหม หิวจะตายอยู่แล้ว'],['ton','กลับบ้านกันเถอะ']]}
+];
+const stageId=(c,i)=>c+'-'+i;
+const storyStars=id=>(save.story||{})[id]||0;
+const storyDone=()=>Object.keys(save.story||{}).length;
+const unlocked=(c,i)=>{const n=c*5+i;return n===0||!!storyStars(stageId(Math.floor((n-1)/5),(n-1)%5))};
+const firstBonus=(c,i)=>i===4?{gems:800,gold:1500,ore:15,iron:2+c}:{gems:200,gold:200*(c+1),ore:3};
+function stageDg(c,i){
+  const ch=CHAPTERS[c],n=i<2?2:3,foes=[...Array(n)].map((_,k)=>ch.pool[(i+k+c)%ch.pool.length]);
+  if(i===4)foes[n-1]=ch.boss;else if(i===2)foes[n-1]=ch.mid;
+  return{id:ch.wx,icon:'📖',name:'บท '+(c+1)+'-'+(i+1)+' '+ch.name,desc:'',foes,scale:ch.scale+i*.07,story:{c,i},
+    reward:()=>({gems:15+5*c,gold:60*(c+1)}),clear:{gems:60+20*c,gold:100*(c+1)}};
+}
+function talk(lines){return new Promise(done=>{
+  const face=who=>!who?'':who.startsWith('m:')?ART[who.slice(2)]:imgOf(who);
+  const names={'m:tiger':'เสือสมิงเฒ่า','m:yak':'ยักษ์เฝ้าเหมือง','m:naga':'พญานาค','m:garuda':'ครุฑเพลิง','m:demon':'พญามาร'};
+  const o=el2('div','talk','<button class="skip">ข้าม ›</button><div class="who"><img alt=""></div><div class="say"><b></b><p></p><small>แตะเพื่อไปต่อ ▾</small></div>');
+  document.body.append(o);
+  let k=-1,timer,full='';
+  const p=o.querySelector('p'),img=o.querySelector('img');
+  const end=()=>{clearInterval(timer);o.remove();done()};
+  const next=()=>{
+    if(p.textContent!==full){clearInterval(timer);p.textContent=full;return}
+    if(++k>=lines.length)return end();
+    const[who,text]=lines[k];full=text;p.textContent='';
+    o.querySelector('b').textContent=!who?'':names[who]||hero(who).name;
+    img.hidden=!who;if(who){img.src=face(who);img.className=who.startsWith('m:')?'foe':'';img.getAnimations().forEach(a=>a.cancel());img.animate([{translate:(who.startsWith('m:')?60:-60)+'px 0',opacity:0},{translate:'0 0',opacity:1}],250)}
+    let n=0;clearInterval(timer);timer=setInterval(()=>{n+=2;p.textContent=text.slice(0,n);if(n>=text.length){p.textContent=text;clearInterval(timer)}},28);
+    beep([who.startsWith('m:')?110:330]);
+  };
+  o.onclick=e=>{if(e.target.closest('.skip'))return end();next()};
+  o.next=next;next();
+})}
+async function playStage(c,i){
+  const ch=CHAPTERS[c],first=!storyStars(stageId(c,i));
+  if(first&&i===0)await talk(ch.intro);
+  if(first&&i===4)await talk(ch.pre);
+  dg=stageDg(c,i);start();
+}
+let mapAt=null;
+function storyMenu(c){
+  const open=CHAPTERS.findIndex((_,k)=>!storyStars(stageId(k,4)));
+  c=c??mapAt??(open<0?4:open);mapAt=c;
+  const tabs=el2('div','chips');
+  CHAPTERS.forEach((_,k)=>{const b=btn('บท '+(k+1),()=>storyMenu(k));b.classList.toggle('on',k===c);b.disabled=!unlocked(k,0);tabs.append(b)});
+  const ch=CHAPTERS[c],path=el2('div','path');
+  for(let i=0;i<5;i++){
+    const s=storyStars(stageId(c,i)),ok=unlocked(c,i),b=btn(`<i>${i===4?'👑':ok?i+1:'🔒'}</i><div><strong>ด่าน ${c+1}-${i+1}${i===4?' · '+ch.bossName:''}</strong><span class="stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span><span>${s?'เล่นซ้ำได้':ok?'ครั้งแรกได้ '+rewardText(firstBonus(c,i)):'ผ่านด่านก่อนหน้าก่อน'}</span></div>`,()=>playStage(c,i));
+    b.className='node'+(ok&&!s?' now':'')+(i===4?' boss':'');b.disabled=!ok;path.append(b);
+  }
+  const replay=btn('<strong>📖 อ่านเนื้อเรื่องบทนี้อีกครั้ง</strong>',()=>talk([...ch.intro,...ch.pre,...ch.end]));
+  replay.disabled=!storyStars(stageId(c,4));
+  screen('โหมดผจญภัย','บท '+(c+1)+' · '+ch.name+' · ผ่านแล้ว '+storyDone()+'/25 ด่าน',[tabs,path,replay,btn('<strong>🗺️ ดันเจียนทั้งหมด</strong>',dungeonMenu),backBtn()]);skin($('box'));
+}
+const screen1=screen;
+screen=function(title,text,buttons){
+  if(!title.startsWith('เคลียร์ดันเจียน')||!dg.story)return screen1(title,text,buttons);
+  const{c,i}=dg.story,id=stageId(c,i),first=!storyStars(id);
+  const up=team.filter(u=>u.hp>0).length,stars=up===team.length?3:up>1?2:1;
+  save.story=save.story||{};save.story[id]=Math.max(storyStars(id),stars);
+  if(first)text+=' · '+gain({...firstBonus(c,i)}).map(t=>'ครั้งแรก '+t).join(' · ');
+  persist();mapAt=i===4&&c<4?c+1:c;
+  const next=i<4?[c,i+1]:c<4?[c+1,0]:null,list=[];
+  if(next){const b=btn(`<strong>▶️ ด่านต่อไป ${next[0]+1}-${next[1]+1}</strong>`,()=>playStage(...next));b.style.setProperty('--c1','#8f4d10');list.push(b)}
+  list.push(btn('<strong>📖 แผนที่ผจญภัย</strong>',()=>storyMenu()),btn('<strong>ลงด่านนี้อีกรอบ</strong>',start),townBtn());
+  screen1(title,text,list);
+  if(first&&i===4){auto=false;tools();later_(400,()=>{const v=document.querySelector('.vx');const after=()=>talk(CHAPTERS[c].end);if(!v)return after();const t=setInterval(()=>{if(!v.isConnected){clearInterval(t);after()}},200)})}
+};
+const fight2=fight;
+fight=function(){
+  fight2();
+  $('bg').style.filter=dg.story?CHAPTERS[dg.story.c].tint:'none';
+  if(dg.story&&dg.story.i===4&&level===dg.foes.length-1){f.name=CHAPTERS[dg.story.c].bossName;draw()}
+};
+const dungeonMenu0=dungeonMenu;
+dungeonMenu=function(){
+  dungeonMenu0();
+  const b=btn(`<strong>📖 โหมดผจญภัย</strong><span>เนื้อเรื่อง 5 บท · ผ่านแล้ว ${storyDone()}/25 ด่าน</span>`,()=>storyMenu());
+  b.style.setProperty('--c1','#8f4d10');$('box').querySelector('.seg').before(b);skin(b);
+};
+
+/* element team bonus */
+function teamBonus(ids){
+  if(ids.length<3)return null;
+  const els=ids.map(id=>hero(id).el),most=Math.max(...els.map(e=>els.filter(x=>x===e).length)),top=els.find(e=>els.filter(x=>x===e).length===most);
+  if(most===3)return{name:'สามประสานธาตุ'+ELINFO[top][0],info:'ดาเมจ และพลังชีวิต +20%',atk:.2,hp:.2};
+  if(most===2)return{name:'คู่หูธาตุ'+ELINFO[top][0],info:'ดาเมจ และพลังชีวิต +8%',atk:.08,hp:.08};
+  return{name:'สามธาตุผสาน',info:'คริ +10% พลังเริ่ม +1',crit:.1,mp:1};
+}
+const start1=start;
+start=function(){
+  start1();
+  const b=teamBonus(team.map(u=>u.id));if(!b)return;
+  team.forEach(u=>{
+    if(b.atk){u.bonus+=Math.round((14+u.bonus)*b.atk);u.max=Math.round(u.max*(1+b.hp));u.hp=u.max}
+    if(b.crit){u.crit+=b.crit;u.startMp+=b.mp;u.mp=Math.min(5,u.mp+b.mp)}
+  });
+  draw();
+};
+const teamMenu0=teamMenu;
+teamMenu=function(){
+  teamMenu0();
+  const b=teamBonus(save.team),e=el2('div','syn'+(b?' on':''),b?`<strong>${b.name}</strong><span>${b.info}</span>`:'<span>จัดให้ครบ 3 ตัวเพื่อรับโบนัสธาตุ</span>');
+  $('box').querySelector('.slots').after(e);
 };
 start();goTown();syncClaims();
 booted=true;questBadge();if(!daily().got)questMenu();
