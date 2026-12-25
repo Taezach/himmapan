@@ -1,0 +1,22 @@
+{
+ "name": "ศึกป่าหิมพานต์",
+ "short_name": "หิมพานต์",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#1a0f0a",
+ "theme_color": "#1a0f0a",
+ "icons": [
+  {
+   "src": "icon192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
