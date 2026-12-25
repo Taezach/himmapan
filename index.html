@@ -2,6 +2,13 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="หิมพานต์">
+<meta name="theme-color" content="#1a0f0a">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -12885,5 +12892,6 @@ booted=true;questBadge();luckBtn();
 (async()=>{if(!save.tut)await tourTown();if(!daily().got&&inTown&&$('over').hidden)questMenu()})();
 </script>
 
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </body>
 </html>
