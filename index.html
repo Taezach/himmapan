@@ -421,6 +421,13 @@ button#b-ult,button#b-skill{display:flex;flex-direction:column;justify-content:c
 .tube.shake{animation:tubeshake .17s linear infinite}@keyframes tubeshake{0%,100%{rotate:-11deg}50%{rotate:11deg;translate:0 -7px}}
 .fortune{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#f6e7bc;color:#3a1c14;border:4px double #a8281c;padding:16px}.fortune strong{font-size:30px;color:#a8281c}.fortune.bad{background:#d8d0e4}
 .nyh{margin:8px 0 0;text-align:center;color:#ffd75a}
+.shoppack{border:3px solid #ffc54d;border-radius:10px;padding:10px;background:linear-gradient(160deg,#3a1c48,#150a1c);display:flex;flex-direction:column;gap:8px;text-align:center}.shoppack.ghost{background:linear-gradient(160deg,#173a2c,#08140f);border-color:#7fe0b0}.shoppack.lit{background:linear-gradient(160deg,#5a1c14,#1c0806)}.shoppack.anime{background:linear-gradient(160deg,#1c2a6a,#0a0e24);border-color:#8fd0ff}.shoppack.king{background:linear-gradient(160deg,#7a5a10,#241804);box-shadow:0 0 18px #ffd75a88}.shoppack h3{margin:0;color:#ffe9a0}.shoppack p{margin:0;font-size:13px;color:#f3e3b5}.spart{display:flex;justify-content:center;gap:4px}.spart img{width:30%;max-width:96px;image-rendering:pixelated}
+.uc{position:fixed;inset:0;z-index:32;background:#05030a;overflow:hidden;cursor:pointer;--e:#fff}.uc canvas{position:absolute;inset:0;width:100%;height:100%}
+.uc img{position:absolute;left:50%;top:50%;width:min(74vw,300px);translate:-50% -50%;image-rendering:pixelated;filter:drop-shadow(0 0 18px var(--e));animation:ucin .7s cubic-bezier(.2,1.5,.4,1) backwards,ucgo .5s 2.7s forwards}
+@keyframes ucin{from{transform:translateX(-110vw) scale(1.8)}}@keyframes ucgo{to{transform:scale(2.6);opacity:0}}
+.uc .ucname{position:absolute;left:0;right:0;bottom:14%;padding:10px 8px;text-align:center;background:linear-gradient(90deg,transparent,#000d 18%,#000d 82%,transparent);border-block:3px solid var(--e);animation:ucname .4s 1.5s backwards}
+.uc .ucname b{display:block;font:700 clamp(28px,9vw,44px)/1.3 "Srisakdi",serif;color:#fff;text-shadow:0 0 14px var(--e),3px 3px 0 #000}.uc .ucname small{color:var(--e);font-weight:700}
+@keyframes ucname{from{transform:scale(3);opacity:0}}
 #b-pet{--c1:#2c5238}.townbtns{grid-template-columns:repeat(6,1fr)!important}.townbtns button{grid-column:span 2;min-height:40px}.townbtns #b-ny,.townbtns #b-save{grid-column:span 3}.codebox{width:100%;box-sizing:border-box;font:16px/1.3 monospace;background:#0d0806;color:#f3e3b5;border:2px solid #8a6424;padding:8px;word-break:break-all;resize:none}.codenote{margin:0;text-align:center;color:#f3e3b5}.codenote.bad{color:#ff8a7a}
 .intown #b-menu,.intown #b-auto{display:none}
 /* battle fits one phone screen */
@@ -560,7 +567,7 @@ const HEROES=[
  {id:'thep',name:'เทวราชรัตนะ',rank:'UR',el:'light',hair:'#ffe9a0',eye:'#2fd0ff',cloth:'#f4f0ff',weapon:'staff',orb:'#7ff4ff',acc:'crown',wing:1,halo:'#ffffff',desc:'คืนชีพ 1 ฟื้น 16 คริ +25% ดาเมจ +22',apply:h=>{h.revive=1;h.regen+=16;h.crit+=.25;h.bonus+=22;h.max+=130;h.cost=2}}
 ];
 /* the big roster: one line each. Stats come from the rank and the role letter. */
-const MORE='C|ngao|เงาน้อย|dark|201830|a35cff|3a3050|sword|short|mask|กระซิบเงา|a;R|dek|ดึกสงัด|dark|3a2a50|ff2a5a|281c38|bow|long||ศรรัตติกาล|c;RR|kali|กาลีน้อย|dark|18101c|ff2a2a|5a1030|spear|spiky|horns|หอกอเวจี|a;SR|mon|มนต์ดำ|dark|c8c0e0|c040e0|1c1228|staff|long|hat|คำสาปราตรีนิรันดร์|r;SSR|phaya|พญาเงา|dark|2a1040|ff3ad0|100818|sword|pony|horns|กลืนแสงสิ้นโลก|c;UR|rahu|ราหูอมจันทร์|dark|140a20|ffb020|301848|staff|spiky|crown|อมจันทร์ดับตะวัน|x;C|mod|หมอดูน้อย|magic|6a3a8a|ff8ae0|8a5ab0|staff|bun||ไพ่ยิปซีปลิว|r;R|wet|เวทิน|magic|40208a|5cf0ff|3a2a7a|staff|short|hat|อักขระเรืองแสง|a;RR|monta|มนตรา|magic|ff8ae8|7a5cff|502878|staff|twin|hat|วงเวทพันชั้น|r;SR|yantra|ยันตรา|magic|e8d0ff|a35cff|d8a830|sword|long|band|ยันต์เก้ายอด|c;SSR|maya|มายาเทวี|magic|b060ff|3cffb0|2a1860|staff|long|crown|มิติมายาแตกสลาย|a;SSR+|ruesi|มหาฤๅษีตาไฟ|magic|e8e8e8|ff5a1a|b86a20|staff|long|halo|ดวงตาเบิกจักรวาล|a;C|din|ดินปั้น|earth|6a4a28|c97b2f|9a7a4a|spear|short||ก้อนดินถล่ม|h;R|sila|ศิลา|earth|8a8278|6b3b23|6a5a48|sword|spiky|helm|กำแพงหินกระแทก|h;RR|phu|ภูผา|earth|4a3420|ffb020|7a6040|spear|short|helm|ภูเขาทลาย|a;SR|thoranee|ธรณีกัลยา|earth|1c1410|d8a012|8a5a2a|staff|long|crown|บีบมวยผมท่วมทัพ|r;SSR|bhumi|ภูมินทร์ศิลา|earth|b89868|ffd23f|5a4630|sword|pony|horns|แผ่นดินแยก|h;SSR+|ananda|ปฐพีเทพ|earth|d8b060|3cffb0|6a4a20|spear|long|crown|ปฐพีพิโรธ|h;C|lom|ลมโชย|wind|a8e8d0|2fae5f|d0f0e0|bow|pony||ใบพัดน้อย|c;R|pew|พลิ้ว|wind|d0fff0|20b0c0|5a9a8a|sword|pony|band|ดาบลมกรด|c;RR|phayu|พายุ|wind|78d8c0|20d0ff|2a6a6a|spear|spiky|band|ตาพายุหมุน|a;SR|nok2|ปักษาวายุ|wind|f0fff8|3cffb0|3aa888|bow|twin|flower|ขนนกพันคม|c;SSR|phai|พระพายน้อย|wind|ffffff|20e0a0|2a9a80|staff|spiky|crown|มรุตถล่มฟ้า|a;UR|wayuthep|วายุเทพินทร์|wind|c8fff0|3cffb0|1a7a70|bow|long|crown|มหาวาตภัยสวรรค์|x;C|dam|ดำนา|leaf|2a2018|6b3b23|7a8a50|spear|bun||เคียวเกี่ยวรวง|h;C|kai|ไข่ตุ๋น|light|8a5a2a|c97b2f|d8b860|sword|spiky||ตะหลิวไร้เทียมทาน|a;C|pla|ปลาทู|water|3a5a7a|2a6fe0|5a8aa0|spear|short||แหพิฆาตปลา|h;C|som|ส้มตำ|fire|d8601a|2f9e4f|b04a2a|sword|twin||สากสะเทือนครก|c;C|bun|บุญมี|light|1c1a20|6b3b23|c8a870|staff|short|band|ขันน้ำมนต์กระเซ็น|r;C|ooy|อ้อย|leaf|5a7a2a|2f9e4f|d8c060|bow|pony||หนังสติ๊กหวานเจี๊ยบ|c;C|tan|ถ่านดำ|fire|18161c|ff7a1a|4a3a3a|staff|spiky||ควันโขมง|a;C|nam|น้ำค้าง|water|9ac8e8|3f7fd8|c8d8e8|bow|long||หยดน้ำใส|r;C|mot|มดแดง|fire|a8281a|1c1c24|8a3a2a|spear|short|band|กองทัพมด|a;C|bai|ใบตอง|leaf|3f8a3a|6b3b23|9ac860|staff|bun|flower|ใบตองห่อฟ้า|h;C|koy|ก้อย|water|2a2a48|20b0c0|486a9a|sword|twin||มีดน้อยวารี|c;C|ped2|เป็ดน้อย|light|f0d860|e0702f|f4f0d0|sword|short|ears|ก้าบก้าบพิฆาต|h;N|chai|ชัยยะ|fire|5a1f18|e0453f|9a3a2a|sword|spiky|band|ดาบชัยโย|a;N|nin|นิลเนตร|water|14121c|3f7fd8|2a3a6a|bow|long|mask|ศรเงาน้ำ|c;N|jan|จันทร์หอม|light|e8d8a8|c97b2f|c87a9a|staff|long|flower|กลิ่นจันทร์กำจาย|r;N|pao|เป่าปี่|leaf|6a4a2a|2fae5f|5a8a4a|staff|pony|hat|เพลงปี่สะกดป่า|r;N|klai|กล้าไพร|leaf|2f4a20|9be05a|6b5a32|spear|spiky||หอกไม้สัก|h;N|fah|ฟ้าใส|water|70b8f0|2a6fe0|e8f0ff|sword|pony|ribbon|คมฟ้าคราม|c;N|ying|หญิงเพลิง|fire|ff7a3a|ffb020|7a1f2a|bow|twin||ศรไฟคู่|a;N|kom|คมสัน|light|3a3440|ffd23f|8a8aa0|sword|short|band|ประกายคมดาบ|c;N|mai|ไม้หอม|leaf|a8703a|2f9e4f|3a6a5a|bow|bun|flower|ธนูกฤษณา|r;N|sai|สายชล|water|2a8ab0|20d0ff|1f4a6a|spear|long||กระแสชลเชี่ยว|h;N|rung|รุ้งพราย|light|c878ff|ff4fd0|f4d0e8|staff|twin|ribbon|สะพานรุ้งเจ็ดสี|r;N|bom|บอมบ์|fire|e8502a|1c1c24|383848|staff|spiky|mask|ดินปืนโบราณ|a;R|sua|เสือเผ่น|fire|ff9a2c|ffe14d|3a2418|sword|spiky|ears|กรงเล็บพยัคฆ์|c;R|nok|นกยูง|leaf|1f9a8a|3cffb0|2a5a9a|bow|pony|flower|แพนหางพันตา|c;R|chaba|ชบาแดง|fire|c81838|ff2a5a|f4d0d0|staff|long|flower|ชบาเพลิงบาน|a;R|hin|หินผา|leaf|6a6a70|2f9e4f|54504a|spear|short|helm|ผาถล่ม|h;R|kled|เกล็ดแก้ว|water|a8f0ff|20b0c0|3a8aa0|staff|bun|crown|เกล็ดน้ำแข็งโปรย|r;R|yod|ยอดธง|light|2a2420|c97b2f|c9362f|spear|short|helm|ธงชัยโบกสะบัด|a;R|mint|มิ้นท์มายา|leaf|70e8b0|a35cff|4a3a7a|staff|twin|hat|คาถาใบสะระแหน่|r;R|dan|แดนใต้|water|20306a|ffd23f|2a7a8a|sword|pony|band|กริชสมุทร|c;R|praew|แพรวา|light|ffd8a0|e0457f|8a2a6a|bow|long|ribbon|แพรไหมรัดดาว|c;R|met|เมธา|light|b8c0d8|3f7fd8|2a2a48|staff|short|hat|ตำราสายลม|r;R|rod|รอดปืน|fire|7a4a1a|e0702a|5a5a3a|bow|spiky|mask|ศรลอบพราง|a;R|kwan|ขวัญข้าว|leaf|d8b040|2fae5f|b8883a|sword|bun|flower|รวงทองพัดพา|h;R|loy|ลอยกระทง|water|ff9ac0|2a6fe0|f4e8c0|staff|long|crown|ประทีปลอยนที|r;R|khun|ขุนศึก|fire|201410|ff3a2a|7a2a1a|spear|pony|helm|ทัพหน้าตะลุย|h;RR|tiya|ทิวาแดง|fire|ff4a5a|ffd23f|4a1a3a|sword|long|crown|ตะวันแดงผ่าเมฆ|c;RR|nil|นิลกาฬ|water|181828|40c8ff|182848|spear|spiky|horns|หอกนิลมหาสมุทร|a;RR|sroi|สร้อยฟ้า|light|fff0c0|ff8ae0|a8c8ff|staff|twin|halo|สร้อยดาราร่วง|r;RR|yang|ยางนา|leaf|2a5a2a|c8f55a|5a3a1a|spear|short|helm|รากยางรัดภพ|h;RR|phen|เพ็ญพักตร์|light|d0d0f8|7a5cff|48307a|bow|long|flower|จันทร์เพ็ญเจาะใจ|c;RR|krut|กรุตเมือง|fire|d89a1a|e0302a|8a2a1a|sword|spiky|helm|ปีกครุฑกวาดลาน|h;RR|kaem|แก้มใส|water|60e0d0|e0457f|f0f8ff|staff|bun|ribbon|ฟองแก้วพิทักษ์|r;RR|dong|ดงดิบ|leaf|1c3018|ffb020|384820|bow|pony|mask|ศรอาบยาพง|c;RR|chat|ฉัตรทอง|light|ffc54d|2a6fe0|f4f0e0|sword|short|crown|ฉัตรทองครอบฟ้า|a;RR|lek|เหล็กไหล|water|8a98b8|3cffb0|30384a|sword|spiky|visor|คมเหล็กไหลเย็น|h;SR|ratri|ราตรีกาล|water|2a1a5a|e0a0ff|1a1030|staff|long|hat|ม่านราตรีกลืนแสง|r;SR|suriya|สุรีย์เพลิง|fire|ffb020|ff2a2a|c0381a|spear|spiky|halo|หอกตะวันระเบิด|c;SR|thara|ธารทิพย์|water|b0e8ff|2a6fe0|2a6a9a|bow|pony|crown|ธนูสายธารสวรรค์|c;SR|phong|พงไพรราชา|leaf|4a8a2a|ffe14d|6b4a22|spear|spiky|horns|ราชันป่าตื่น|h;SR|wichan|วิชชาธร|light|e8e8f0|20d0ff|3a2a6a|staff|bun|halo|มนตร์วิชชาพันบท|r;SR|kinnari|กินรีฟ้อน|leaf|ffd0a0|2f9e4f|d8588a|bow|bun|crown|ระบำปีกกินรี|r;SR|singha|สิงห์ทมิฬ|fire|2a1a14|ffb020|1c1418|sword|long|ears|สิงห์ทมิฬขย้ำ|a;SR|nang|นางเงือกแก้ว|water|40e0c0|ff4fb0|1f8fb0|staff|twin|flower|เสียงเพลงก้นสมุทร|r;SR|nakrob|นักรบแสง|light|f8f0d0|e0453f|d8a830|sword|pony|visor|ดาบแสงพันเล่ม|a;SR|yommarat|ยมทูตน้อย|fire|d8d8e0|ff2a4a|201828|spear|short|horns|บัญชีมรณะ|c;SSR|phra|พระเพลิงกุมาร|fire|ff5a1a|ffe14d|e9a62b|spear|spiky|halo|จักรเพลิงกุมาร|a;SSR|mani|มณีเมฆา|water|d0f0ff|7a5cff|4a6ad0|staff|long|halo|เมฆแก้วถล่มฟ้า|r;SSR|vana|วนาเทวี|leaf|a8f080|1f9a70|2a7a4a|bow|long|flower|ป่าทั้งป่าตื่นรู้|c;SSR|garun|การุณราช|light|ffd23f|c040e0|b0282a|sword|pony|helm|ครุฑราชันโฉบ|h;SSR|anan|อนันตนาคิน|water|189a7a|ff3a5a|123a5a|spear|long|horns|อนันตนาคราชตื่น|h;SSR+|isuan|อิศวรทมิฬ|fire|e8e0ff|ff2a2a|2a0a18|staff|long|halo|เนตรที่สามเปิด|a;SSR+|lakshmi|ลักษมีทิพย์|light|2a1a30|ffd23f|e04878|bow|long|crown|บัวทองประทานพร|r;UR|phrom|พรหมสี่ทิศ|leaf|fff6d8|3cffb0|d8a012|staff|long|crown|สี่พักตร์พิพากษา|x';
+const MORE='R|xth0|เด็กจับสายฟ้า|thunder|ffe83a|2a6fe0|2a3f6e|bolt|spiky|band|ประกายแรก|c;R|xth1|นักตีกลองฟ้า|thunder|3a3a50|ffe83a|c9362f|fan|bun||กลองฟ้าลั่น|a;RR|xth2|สาวส่งด่วนสายฟ้า|thunder|fff3a0|ff6a20|20243a|bolt|pony|visor|วิ่งทะลุเสียง|c;RR|xth3|ช่างไฟจอมซ่า|thunder|e8702a|20d0ff|59607a|gun|short|phones|ช็อตแสนโวลต์|a;SR|xth4|เมฆขลาเจ้าพายุ|thunder|d8f4ff|ffe83a|3a2a7a|wand|long|flower|แก้วมณีล่อแก้ว|r;SR|xth5|รามสูรน้อย|thunder|201828|ff2a2a|1f7a5a|sword|spiky|horns|ขวานเพชรเขวี้ยงฟ้า|a;SSR|xth6|ไรจิน นักดาบสายฟ้า|thunder|7ff4ff|ffe83a|18101c|katana|spiky|scarf|หนึ่งดาบฟ้าผ่า|c;SSR|xth7|ราชินีขั้วลบ|thunder|c8a0ff|ffe83a|2a1c5a|bolt|twin|crown|สนามแม่เหล็กมรณะ|h;SSR+|xth8|เทพอสนีบาตเก้าชั้น|thunder|ffffff|20d0ff|e9a62b|bolt|long|chada|เก้าสายฟ้าพิพากษา|a;UR|xth9|จักรพรรดิพายุคลั่ง|thunder|ffe83a|ff2a4a|101a4a|bolt|spiky|crown|วันสิ้นฟ้า|c;R|xpo0|หนูน้อยเห็ดพิษ|poison|c8206a|9be020|5a3a6a|vial|twin|hat|สปอร์ฟุ้ง|r;R|xpo1|คนเลี้ยงคางคก|poison|3a5a20|ffe14d|6a5a2a|wand|short|hat|คางคกพ่นหมอก|h;RR|xpo2|นักปรุงยาเพี้ยน|poison|9be020|c040e0|e8e8f0|vial|spiky|visor|สูตรลับระเบิดปอด|a;RR|xpo3|แมงมุมสาว|poison|18101c|ff2a5a|3a1a4a|fan|long|mask|ใยพิษแปดขา|c;SR|xpo4|งูจงอางนารี|poison|2fae5f|ffe14d|1f3a20|sword|long|crown|แม่เบี้ยสังหาร|c;SR|xpo5|หมอกาฬโรค|poison|101014|9be020|2a2a30|scythe|short|mask|ม่านหมอกดำ|a;SSR|xpo6|กุหลาบอาบยา|poison|e0253f|9be020|18301c|star|pony|flower|หนามพันพิษ|h;SSR|xpo7|พิษณุเข็มเงิน|poison|c8d0d8|2fae5f|24305a|katana|pony|scarf|พันเข็มไร้เสียง|c;SSR+|xpo8|นาคราชพ่นพิษ|poison|0e7a48|ff3a2a|c8a020|spear|spiky|chada|พิษเจ็ดเศียร|a;UR|xpo9|เจ้าแม่สวนพิษนิรันดร์|poison|b06ae0|9be020|18101c|vial|long|horns|สวรรค์เขียวเน่า|r;R|xti0|เด็กหอนาฬิกา|time|8a5a32|7ae0ff|59607a|hourglass|short|phones|ติ๊กต่อก|h;R|xti1|คนขายนาฬิกาทราย|time|d8c8a0|8a5a32|7a4a28|hourglass|bun|hat|ทรายไหลย้อน|r;RR|xti2|สาวไปรษณีย์ข้ามเวลา|time|7ae0ff|ffd23f|c9362f|wand|pony|hat|จดหมายจากพรุ่งนี้|r;RR|xti3|นักวิ่งย้อนอดีต|time|ff8a3a|7ae0ff|2a2f42|fist|spiky|visor|ย้อนสามวินาที|c;SR|xti4|ช่างซ่อมกาลเวลา|time|c8d0d8|3cffb0|3a5a6a|gun|short|patch|เฟืองบดมิติ|a;SR|xti5|แม่มดเข็มนาที|time|3a2a7a|7ae0ff|18184a|scythe|long|hat|เข็มยาวตัดวัน|c;SSR|xti6|โครโน อัศวินเฟืองทอง|time|ffd23f|7ae0ff|59481a|spear|short|helm|กงล้อศตวรรษ|h;SSR|xti7|ยายกาลผู้รู้ทุกวัน|time|e8e8f0|c040e0|4a3a6a|hourglass|bun|flower|ดูดวันคืน|r;SSR+|xti8|เจ้าหญิงนาฬิกาหยุด|time|f4f4ff|7ae0ff|2a3f9e|hourglass|twin|chada|โลกหยุดหมุน|a;UR|xti9|พระกาลผู้กลืนเวลา|time|101020|ffd23f|3a2a5a|scythe|long|horns|จุดจบของทุกวินาที|a;R|xco0|เด็กส่องดาว|cosmos|2a3a7a|8fa8ff|4a5ac0|planet|short|phones|ดาวตกขอพร|c;R|xco1|มนุษย์ต่างดาวหลงทาง|cosmos|7affb0|18184a|c8d0d8|gun|bun|visor|ลำแสงกลับบ้าน|a;RR|xco2|นักบินอวกาศฝึกหัด|cosmos|e0702f|2fd0ff|e8e8f0|gun|short|visor|แรงโน้มถ่วงศูนย์|h;RR|xco3|สาวน้อยวงแหวนเสาร์|cosmos|d8a060|ff6ad8|3a2a6a|planet|twin|ribbon|ห่วงดาวเสาร์|r;SR|xco4|นักดาราศาสตร์เนบิวลา|cosmos|c060ff|2fd0ff|18103a|planet|long|hat|หมอกดาราเกิดใหม่|r;SR|xco5|จอมโจรดาวหาง|cosmos|ff5a36|ffe14d|101030|katana|pony|patch|หางดาวเฉือนฟ้า|c;SSR|xco6|จันทร์เจ้าขอเสียง|cosmos|f4f4ff|6a7aff|8a9ad0|fan|long|flower|จันทร์เต็มดวงกดทับ|h;SSR|xco7|อัศวินกลุ่มดาวนายพราน|cosmos|8fa8ff|ffd23f|24245a|bow|spiky|helm|ธนูเข็มขัดนายพราน|a;SSR+|xco8|ราชินีทางช้างเผือก|cosmos|b8a0ff|ff8ae0|0e0e34|planet|long|chada|กาแล็กซีถล่ม|a;UR|xco9|ผู้ให้กำเนิดบิ๊กแบง|cosmos|ffffff|6a7aff|08081c|planet|spiky|crown|ปฐมระเบิด|a;R|xca0|น้องทองหยอด|candy|ffc54d|c97b2f|fff0c0|lolli|bun|flower|หยอดทองฝนหวาน|r;R|xca1|เด็กสายไหม|candy|ffb3e0|3fb8ff|f4f4ff|lolli|twin||ปุยสายไหมรัด|h;RR|xca2|แม่ค้าขนมครก|candy|3a2a22|d84a20|c9362f|fan|bun|band|เตาครกระเบิด|a;RR|xca3|สาวลอดช่อง|candy|8fe070|2f9e4f|fff6e0|wand|pony|ribbon|คลื่นกะทิ|r;SR|xca4|อัศวินข้าวเหนียวมะม่วง|candy|ffd23f|2fae5f|fff0c0|sword|spiky|helm|ดาบมะม่วงสุก|a;SR|xca5|แม่มดลูกชุบ|candy|ff6a8a|63d65a|a02060|lolli|long|hat|ลูกชุบลวงตา|c;SSR|xca6|เจ้าชายบัวลอย|candy|c8a0ff|ff4fb0|f4e8ff|spear|short|crown|บัวลอยยักษ์กลิ้ง|h;SSR|xca7|ไอดอลลูกกวาด|candy|ff5ac0|20d0ff|ffffff|mic|twin|phones|เพลงหวานละลายใจ|r;SSR+|xca8|นางพญาฝอยทอง|candy|ffd75a|e0453f|d68a10|star|long|chada|ตาข่ายทองพันชั้น|c;UR|xca9|จักรพรรดินีครัวสวรรค์|candy|ff8ad0|ffd23f|7a1a5a|lolli|long|chada|สำรับทิพย์ล้างโลก|a;C|g_kuman|กุมารทองน้อย|light|2a2020|c97b2f|e9a62b|sword|bun||ของเล่นพลีชีพ|a;C|g_kwak|นางกวักจิ๋ว|earth|3a2030|8a3a2a|c9362f|fan|bun|flower|กวักเงินกวักทอง|r;C|g_phi|ผีผ้าขาว|wind|e8e8f0|5a5a80|f4f4ff|wand|long||หลอกให้ตกใจ|h;N|g_ram|ผีนางรำ|magic|1c1420|c040e0|2f8f6a|fan|long|chada|รำเรียกวิญญาณ|r;N|g_ruen|ผีเรือนใจดี|light|c8c0b0|6b3b23|8a6a4a|wand|short||พรเจ้าที่|h;N|g_hang|กระหังหนุ่ม|wind|201818|e0453f|5a7a5a|fan|spiky|band|กระด้งพายุ|a;R|g_takien|นางตะเคียน|leaf|1a3020|9be05a|3a8f4a|wand|long|flower|รากเฮี้ยน|r;R|g_pop|ปอบสาว|dark|282030|ff2a5a|5a1f3a|sword|long|mask|เขมือบเงา|c;RR|g_nak|แม่นาคพระโขนง|water|141018|ff3a3a|2a6a6a|wand|long|flower|มือยาวตามรัก|h;SR|g_mordu|หมอผีขมังเวทย์|magic|d8d8d8|ffb020|2a1838|wand|long|hat|ตะปูอาคม|c;SSR|g_yom|พญายมน้อย|dark|101014|ff2a2a|18101c|spear|spiky|horns|บัญชีมรณะ|a;R|l_sri|ศรีธนญชัย|wind|2a1c14|2fae5f|e9a62b|fan|bun||ปัญญาพลิกโลก|c;R|l_uay|เอื้อยกับปลาบู่|water|1c1410|3f7fd8|e86a9a|wand|long|flower|ปลาบู่ทองคุ้มครอง|r;R|l_chang|ขุนช้าง|earth|4a4040|8a5a32|7a3a9e|sword|short||ทุ่มสมบัติ|h;RR|l_krai|ไกรทอง|water|14141c|20b0c0|8a3a2a|spear|short|band|หอกสัตตโลหะ|a;RR|l_kaew|แก้วหน้าม้า|wind|6b3b23|e0702f|3fb8ff|sword|pony|flower|อีโต้วิเศษ|c;RR|l_sin|สินสมุทร|water|1a2a50|40e0d0|c9362f|sword|spiky|band|กำลังสมุทร|a;SR|l_sud|สุดสาคร|water|20202c|2a6fe0|2f8f6a|wand|bun||ม้านิลมังกร|a;SR|l_chala|ชาลวัน|earth|1f4a2a|ffe14d|3a6a3a|spear|spiky|crown|จระเข้ฟาดหาง|h;SR|l_ngueak|นางเงือกเกาะแก้ว|water|35d9b0|c040e0|8ff0ff|wand|long|flower|บทเพลงใต้คลื่น|r;SR|l_mano|มโนราห์|wind|1c1420|e0457f|ff8ac0|fan|long|chada|ระบำบูชายัญ|c;SR|l_lak|พระลักษมณ์|light|14141c|ffb020|ffd23f|bow|long|chada|ศรพรหมาสตร์|a;SSR|l_khun|ขุนแผน|magic|101014|ffb020|4a2a6a|sword|short|band|ดาบฟ้าฟื้น|a;SSR|l_aphai|พระอภัยมณี|magic|14141c|2fd0ff|2a3f9e|flute|long|chada|เพลงปี่สะกดทัพ|r;SSR|l_sang|พระสังข์|light|ffd23f|c97b2f|e9a62b|spear|short|chada|ร่ายมนต์มหาจินดา|h;SSR|l_sida|นางสีดา|light|1c1018|a35cff|f4a0c0|fan|long|chada|สัตย์อธิษฐานลุยไฟ|r;SSR+|l_ram|พระราม|light|14201c|2fae5f|2fbf8f|bow|long|chada|ศรพระรามพลิกฟ้า|a;SSR+|l_samut|ผีเสื้อสมุทร|water|7a1a2a|ffe14d|1f4a5c|spear|spiky|horns|อสูรคลั่งมหาสมุทร|h;UR|l_hanu|หนุมานสี่พักตร์แปดกร|wind|ffffff|e0302a|ffc54d|spear|spiky|chada|หาวเป็นดาวเป็นเดือน|a;R|a_sora|โซระ ดาบไม้ ม.ปลาย|wind|3a2a50|3f7fd8|24305a|katana|spiky||ฟันลมฝึกหัด|a;R|a_mina|มินะ สาวร้านราเมง|fire|c8481f|d84a20|f4f0ff|fan|twin|band|น้ำซุปเดือด|r;R|a_ken|เคนจิ หมัดหนัก|earth|1c1c24|8a5a32|c9362f|fist|spiky|band|หมัดตรงหัวใจ|h;RR|a_ryu|ริว นินจาฝึกหัด|leaf|ffd23f|2fae5f|20243a|katana|spiky|scarf|แยกเงาสามร่าง|c;RR|a_hana|ฮานะ ไอดอลฝึกหัด|light|ff8fc0|e0457f|ffffff|mic|twin|phones|คอนเสิร์ตพลังใจ|r;RR|a_ren|เร็น มือปืนอวกาศ|fire|8d93a8|ff6a20|2a2f42|gun|short|visor|กระสุนดาวหาง|c;SR|a_aki|อากิระ คาตานะคู่|dark|14141c|ff2a4a|2a1a2a|katana|pony|scarf|พันดาบราตรี|c;SR|a_luna|ลูน่า สาวน้อยเวทมนตร์|magic|ff6ad8|a35cff|ffb3e0|star|twin|ribbon|ลำแสงดาราหัวใจ|a;SR|a_rei|กัปตันเรย์ โจรสลัดเมฆ|water|e0453f|20b0c0|1f3f6e|gun|long|patch|ปืนใหญ่เรือเหาะ|h;SR|a_neo|นีโอ นักบินหุ่นรบ|light|2fd0ff|3cffb0|e8e8f8|gun|spiky|phones|หมัดจรวดจักรกล|a;SSR|a_kuro|คุโร่ นักล่าวิญญาณ|dark|e8e8f0|20d0ff|101018|scythe|spiky|mask|เคียวผ่าปรโลก|c;SSR|a_mika|มิกะ มิโกะสายฟ้า|water|f4f4ff|ffd23f|c9362f|bow|long|ribbon|ธนูอสนีบาต|a;SSR|a_kai|ไคโตะ หมัดมังกร|fire|ff5a36|ffe14d|e9a62b|fist|spiky|scarf|มังกรเพลิงคำราม|a;SSR+|a_bell|จอมมารน้อยเบล|dark|c040e0|ff2a2a|18101c|scythe|twin|horns|ประกาศิตจอมมาร|a;SSR+|a_hayate|ฮายาเตะ เทพดาบผมขาว|wind|ffffff|20d0ff|2a3f9e|katana|pony|patch|ดาบเดียวตัดฟ้า|c;UR|a_arin|อาริน ผู้กล้าข้ามโลก|light|ffd23f|2a6fe0|2d3c88|katana|spiky|scarf|แสงดาบจบสงคราม|a;SR|k_kaew|ขุนพลแก้วมณี|earth|d8a830|3cffb0|59607a|spear|short|helm|กำแพงแก้ว|h;SSR|k_kala|นางพญากาแล|wind|2a1c3a|3cffb0|12785a|fan|long|chada|พายุปีกกาแล|c;SSR+|k_mek|จักรพรรดินีเมฆทอง|magic|fff0d0|ff4fb0|e9a62b|star|long|chada|บัลลังก์เมฆถล่ม|a;UR|k_erawan|อมรินทร์ทรงเอราวัณ|light|e8f6ff|ffd23f|2fbf8f|spear|long|chada|ช้างสามเศียรเหยียบภพ|a;UR|k_raja|มหาราชันหิมพานต์|fire|ffe9a0|ff2a2a|8a1f3a|sword|long|chada|ราชโองการแห่งป่า|a;C|ngao|เงาน้อย|dark|201830|a35cff|3a3050|sword|short|mask|กระซิบเงา|a;R|dek|ดึกสงัด|dark|3a2a50|ff2a5a|281c38|bow|long||ศรรัตติกาล|c;RR|kali|กาลีน้อย|dark|18101c|ff2a2a|5a1030|spear|spiky|horns|หอกอเวจี|a;SR|mon|มนต์ดำ|dark|c8c0e0|c040e0|1c1228|staff|long|hat|คำสาปราตรีนิรันดร์|r;SSR|phaya|พญาเงา|dark|2a1040|ff3ad0|100818|sword|pony|horns|กลืนแสงสิ้นโลก|c;UR|rahu|ราหูอมจันทร์|dark|140a20|ffb020|301848|staff|spiky|crown|อมจันทร์ดับตะวัน|x;C|mod|หมอดูน้อย|magic|6a3a8a|ff8ae0|8a5ab0|staff|bun||ไพ่ยิปซีปลิว|r;R|wet|เวทิน|magic|40208a|5cf0ff|3a2a7a|staff|short|hat|อักขระเรืองแสง|a;RR|monta|มนตรา|magic|ff8ae8|7a5cff|502878|staff|twin|hat|วงเวทพันชั้น|r;SR|yantra|ยันตรา|magic|e8d0ff|a35cff|d8a830|sword|long|band|ยันต์เก้ายอด|c;SSR|maya|มายาเทวี|magic|b060ff|3cffb0|2a1860|staff|long|crown|มิติมายาแตกสลาย|a;SSR+|ruesi|มหาฤๅษีตาไฟ|magic|e8e8e8|ff5a1a|b86a20|staff|long|halo|ดวงตาเบิกจักรวาล|a;C|din|ดินปั้น|earth|6a4a28|c97b2f|9a7a4a|spear|short||ก้อนดินถล่ม|h;R|sila|ศิลา|earth|8a8278|6b3b23|6a5a48|sword|spiky|helm|กำแพงหินกระแทก|h;RR|phu|ภูผา|earth|4a3420|ffb020|7a6040|spear|short|helm|ภูเขาทลาย|a;SR|thoranee|ธรณีกัลยา|earth|1c1410|d8a012|8a5a2a|staff|long|crown|บีบมวยผมท่วมทัพ|r;SSR|bhumi|ภูมินทร์ศิลา|earth|b89868|ffd23f|5a4630|sword|pony|horns|แผ่นดินแยก|h;SSR+|ananda|ปฐพีเทพ|earth|d8b060|3cffb0|6a4a20|spear|long|crown|ปฐพีพิโรธ|h;C|lom|ลมโชย|wind|a8e8d0|2fae5f|d0f0e0|bow|pony||ใบพัดน้อย|c;R|pew|พลิ้ว|wind|d0fff0|20b0c0|5a9a8a|sword|pony|band|ดาบลมกรด|c;RR|phayu|พายุ|wind|78d8c0|20d0ff|2a6a6a|spear|spiky|band|ตาพายุหมุน|a;SR|nok2|ปักษาวายุ|wind|f0fff8|3cffb0|3aa888|bow|twin|flower|ขนนกพันคม|c;SSR|phai|พระพายน้อย|wind|ffffff|20e0a0|2a9a80|staff|spiky|crown|มรุตถล่มฟ้า|a;UR|wayuthep|วายุเทพินทร์|wind|c8fff0|3cffb0|1a7a70|bow|long|crown|มหาวาตภัยสวรรค์|x;C|dam|ดำนา|leaf|2a2018|6b3b23|7a8a50|spear|bun||เคียวเกี่ยวรวง|h;C|kai|ไข่ตุ๋น|light|8a5a2a|c97b2f|d8b860|sword|spiky||ตะหลิวไร้เทียมทาน|a;C|pla|ปลาทู|water|3a5a7a|2a6fe0|5a8aa0|spear|short||แหพิฆาตปลา|h;C|som|ส้มตำ|fire|d8601a|2f9e4f|b04a2a|sword|twin||สากสะเทือนครก|c;C|bun|บุญมี|light|1c1a20|6b3b23|c8a870|staff|short|band|ขันน้ำมนต์กระเซ็น|r;C|ooy|อ้อย|leaf|5a7a2a|2f9e4f|d8c060|bow|pony||หนังสติ๊กหวานเจี๊ยบ|c;C|tan|ถ่านดำ|fire|18161c|ff7a1a|4a3a3a|staff|spiky||ควันโขมง|a;C|nam|น้ำค้าง|water|9ac8e8|3f7fd8|c8d8e8|bow|long||หยดน้ำใส|r;C|mot|มดแดง|fire|a8281a|1c1c24|8a3a2a|spear|short|band|กองทัพมด|a;C|bai|ใบตอง|leaf|3f8a3a|6b3b23|9ac860|staff|bun|flower|ใบตองห่อฟ้า|h;C|koy|ก้อย|water|2a2a48|20b0c0|486a9a|sword|twin||มีดน้อยวารี|c;C|ped2|เป็ดน้อย|light|f0d860|e0702f|f4f0d0|sword|short|ears|ก้าบก้าบพิฆาต|h;N|chai|ชัยยะ|fire|5a1f18|e0453f|9a3a2a|sword|spiky|band|ดาบชัยโย|a;N|nin|นิลเนตร|water|14121c|3f7fd8|2a3a6a|bow|long|mask|ศรเงาน้ำ|c;N|jan|จันทร์หอม|light|e8d8a8|c97b2f|c87a9a|staff|long|flower|กลิ่นจันทร์กำจาย|r;N|pao|เป่าปี่|leaf|6a4a2a|2fae5f|5a8a4a|staff|pony|hat|เพลงปี่สะกดป่า|r;N|klai|กล้าไพร|leaf|2f4a20|9be05a|6b5a32|spear|spiky||หอกไม้สัก|h;N|fah|ฟ้าใส|water|70b8f0|2a6fe0|e8f0ff|sword|pony|ribbon|คมฟ้าคราม|c;N|ying|หญิงเพลิง|fire|ff7a3a|ffb020|7a1f2a|bow|twin||ศรไฟคู่|a;N|kom|คมสัน|light|3a3440|ffd23f|8a8aa0|sword|short|band|ประกายคมดาบ|c;N|mai|ไม้หอม|leaf|a8703a|2f9e4f|3a6a5a|bow|bun|flower|ธนูกฤษณา|r;N|sai|สายชล|water|2a8ab0|20d0ff|1f4a6a|spear|long||กระแสชลเชี่ยว|h;N|rung|รุ้งพราย|light|c878ff|ff4fd0|f4d0e8|staff|twin|ribbon|สะพานรุ้งเจ็ดสี|r;N|bom|บอมบ์|fire|e8502a|1c1c24|383848|staff|spiky|mask|ดินปืนโบราณ|a;R|sua|เสือเผ่น|fire|ff9a2c|ffe14d|3a2418|sword|spiky|ears|กรงเล็บพยัคฆ์|c;R|nok|นกยูง|leaf|1f9a8a|3cffb0|2a5a9a|bow|pony|flower|แพนหางพันตา|c;R|chaba|ชบาแดง|fire|c81838|ff2a5a|f4d0d0|staff|long|flower|ชบาเพลิงบาน|a;R|hin|หินผา|leaf|6a6a70|2f9e4f|54504a|spear|short|helm|ผาถล่ม|h;R|kled|เกล็ดแก้ว|water|a8f0ff|20b0c0|3a8aa0|staff|bun|crown|เกล็ดน้ำแข็งโปรย|r;R|yod|ยอดธง|light|2a2420|c97b2f|c9362f|spear|short|helm|ธงชัยโบกสะบัด|a;R|mint|มิ้นท์มายา|leaf|70e8b0|a35cff|4a3a7a|staff|twin|hat|คาถาใบสะระแหน่|r;R|dan|แดนใต้|water|20306a|ffd23f|2a7a8a|sword|pony|band|กริชสมุทร|c;R|praew|แพรวา|light|ffd8a0|e0457f|8a2a6a|bow|long|ribbon|แพรไหมรัดดาว|c;R|met|เมธา|light|b8c0d8|3f7fd8|2a2a48|staff|short|hat|ตำราสายลม|r;R|rod|รอดปืน|fire|7a4a1a|e0702a|5a5a3a|bow|spiky|mask|ศรลอบพราง|a;R|kwan|ขวัญข้าว|leaf|d8b040|2fae5f|b8883a|sword|bun|flower|รวงทองพัดพา|h;R|loy|ลอยกระทง|water|ff9ac0|2a6fe0|f4e8c0|staff|long|crown|ประทีปลอยนที|r;R|khun|ขุนศึก|fire|201410|ff3a2a|7a2a1a|spear|pony|helm|ทัพหน้าตะลุย|h;RR|tiya|ทิวาแดง|fire|ff4a5a|ffd23f|4a1a3a|sword|long|crown|ตะวันแดงผ่าเมฆ|c;RR|nil|นิลกาฬ|water|181828|40c8ff|182848|spear|spiky|horns|หอกนิลมหาสมุทร|a;RR|sroi|สร้อยฟ้า|light|fff0c0|ff8ae0|a8c8ff|staff|twin|halo|สร้อยดาราร่วง|r;RR|yang|ยางนา|leaf|2a5a2a|c8f55a|5a3a1a|spear|short|helm|รากยางรัดภพ|h;RR|phen|เพ็ญพักตร์|light|d0d0f8|7a5cff|48307a|bow|long|flower|จันทร์เพ็ญเจาะใจ|c;RR|krut|กรุตเมือง|fire|d89a1a|e0302a|8a2a1a|sword|spiky|helm|ปีกครุฑกวาดลาน|h;RR|kaem|แก้มใส|water|60e0d0|e0457f|f0f8ff|staff|bun|ribbon|ฟองแก้วพิทักษ์|r;RR|dong|ดงดิบ|leaf|1c3018|ffb020|384820|bow|pony|mask|ศรอาบยาพง|c;RR|chat|ฉัตรทอง|light|ffc54d|2a6fe0|f4f0e0|sword|short|crown|ฉัตรทองครอบฟ้า|a;RR|lek|เหล็กไหล|water|8a98b8|3cffb0|30384a|sword|spiky|visor|คมเหล็กไหลเย็น|h;SR|ratri|ราตรีกาล|water|2a1a5a|e0a0ff|1a1030|staff|long|hat|ม่านราตรีกลืนแสง|r;SR|suriya|สุรีย์เพลิง|fire|ffb020|ff2a2a|c0381a|spear|spiky|halo|หอกตะวันระเบิด|c;SR|thara|ธารทิพย์|water|b0e8ff|2a6fe0|2a6a9a|bow|pony|crown|ธนูสายธารสวรรค์|c;SR|phong|พงไพรราชา|leaf|4a8a2a|ffe14d|6b4a22|spear|spiky|horns|ราชันป่าตื่น|h;SR|wichan|วิชชาธร|light|e8e8f0|20d0ff|3a2a6a|staff|bun|halo|มนตร์วิชชาพันบท|r;SR|kinnari|กินรีฟ้อน|leaf|ffd0a0|2f9e4f|d8588a|bow|bun|crown|ระบำปีกกินรี|r;SR|singha|สิงห์ทมิฬ|fire|2a1a14|ffb020|1c1418|sword|long|ears|สิงห์ทมิฬขย้ำ|a;SR|nang|นางเงือกแก้ว|water|40e0c0|ff4fb0|1f8fb0|staff|twin|flower|เสียงเพลงก้นสมุทร|r;SR|nakrob|นักรบแสง|light|f8f0d0|e0453f|d8a830|sword|pony|visor|ดาบแสงพันเล่ม|a;SR|yommarat|ยมทูตน้อย|fire|d8d8e0|ff2a4a|201828|spear|short|horns|บัญชีมรณะ|c;SSR|phra|พระเพลิงกุมาร|fire|ff5a1a|ffe14d|e9a62b|spear|spiky|halo|จักรเพลิงกุมาร|a;SSR|mani|มณีเมฆา|water|d0f0ff|7a5cff|4a6ad0|staff|long|halo|เมฆแก้วถล่มฟ้า|r;SSR|vana|วนาเทวี|leaf|a8f080|1f9a70|2a7a4a|bow|long|flower|ป่าทั้งป่าตื่นรู้|c;SSR|garun|การุณราช|light|ffd23f|c040e0|b0282a|sword|pony|helm|ครุฑราชันโฉบ|h;SSR|anan|อนันตนาคิน|water|189a7a|ff3a5a|123a5a|spear|long|horns|อนันตนาคราชตื่น|h;SSR+|isuan|อิศวรทมิฬ|fire|e8e0ff|ff2a2a|2a0a18|staff|long|halo|เนตรที่สามเปิด|a;SSR+|lakshmi|ลักษมีทิพย์|light|2a1a30|ffd23f|e04878|bow|long|crown|บัวทองประทานพร|r;UR|phrom|พรหมสี่ทิศ|leaf|fff6d8|3cffb0|d8a012|staff|long|crown|สี่พักตร์พิพากษา|x';
 (()=>{
   const PW={C:[-1,-6,.04,1,.04,5,1,0],N:[2,14,.09,3,.08,8,2,1],R:[4,28,.14,5,.12,12,3,1],RR:[6,38,.18,7,.15,18,4,2],SR:[9,52,.24,9,.2,24,5,2],SSR:[12,65,.3,11,.24,30,6,2],'SSR+':[18,90,.35,14,.3,36,8,3],UR:[24,120,.45,18,.35,45,10,3]};
   for(const line of MORE.split(';')){
@@ -580,10 +587,13 @@ const MORE='C|ngao|เงาน้อย|dark|201830|a35cff|3a3050|sword|short|m
     if(top>=6)add('ท่าเพลิงใช้ 2 พลัง',h=>h.cost=2);
     const c=x=>'#'+x;
     HEROES.push({id,name,rank,el,hair:c(hair),eye:c(eye),cloth:c(cloth),weapon,style,acc:acc==='halo'?'':acc,
-      long:style==='long'?1:0,blade:top>=3?c(eye):undefined,orb:weapon==='staff'?c(eye):undefined,
+      long:style==='long'?1:0,blade:top>=3?c(eye):undefined,orb:weapon==='staff'||weapon==='wand'||weapon==='fan'?c(eye):undefined,
       halo:acc==='halo'||top>=5?c(eye):undefined,wing:top>=5?1:0,desc:d.join(' '),apply:h=>fx.forEach(f=>f(h))});
   }
 })();
+/* heroes that live in their own card packs */
+'g_kuman:ghost;g_kwak:ghost;g_phi:ghost;g_ram:ghost;g_ruen:ghost;g_hang:ghost;g_takien:ghost;g_pop:ghost;g_nak:ghost;g_mordu:ghost;g_yom:ghost;l_sri:lit;l_uay:lit;l_chang:lit;l_krai:lit;l_kaew:lit;l_sin:lit;l_sud:lit;l_chala:lit;l_ngueak:lit;l_mano:lit;l_lak:lit;l_khun:lit;l_aphai:lit;l_sang:lit;l_sida:lit;l_ram:lit;l_samut:lit;l_hanu:lit;a_sora:anime;a_mina:anime;a_ken:anime;a_ryu:anime;a_hana:anime;a_ren:anime;a_aki:anime;a_luna:anime;a_rei:anime;a_neo:anime;a_kuro:anime;a_mika:anime;a_kai:anime;a_bell:anime;a_hayate:anime;a_arin:anime;k_kaew:king;k_kala:king;k_mek:king;k_erawan:king;k_raja:king;xth0:dim;xth1:dim;xth2:dim;xth3:dim;xth4:dim;xth5:dim;xth6:dim;xth7:dim;xth8:dim;xth9:dim;xpo0:dim;xpo1:dim;xpo2:dim;xpo3:dim;xpo4:dim;xpo5:dim;xpo6:dim;xpo7:dim;xpo8:dim;xpo9:dim;xti0:dim;xti1:dim;xti2:dim;xti3:dim;xti4:dim;xti5:dim;xti6:dim;xti7:dim;xti8:dim;xti9:dim;xco0:dim;xco1:dim;xco2:dim;xco3:dim;xco4:dim;xco5:dim;xco6:dim;xco7:dim;xco8:dim;xco9:dim;xca0:dim;xca1:dim;xca2:dim;xca3:dim;xca4:dim;xca5:dim;xca6:dim;xca7:dim;xca8:dim;xca9:dim'.split(';').forEach(t=>{const [id,k]=t.split(':'),o=HEROES.find(o=>o.id===id);o.pack=k;o.limited=1;
+  if(k==='king'){const f=o.apply;o.apply=h=>{f(h);h.bonus+=8;h.max+=40};o.desc+=' · พลังราชันย์ ดาเมจ +8 ชีวิต +40'}});
 /* UR: short black hair, black rectangular glasses, white short-sleeve shirt */
 function sageArt(){return paint(40,44,p=>{
   const skin='#c98a5e',shade='#a96f48',hair='#17141c',shirt='#f3f1fb',fold='#cbc7e2',pants='#27305a',k='#0b0b10';
@@ -632,15 +642,34 @@ function heroArt(o){if(o.custom)return sageArt();return paint(40,44,p=>{
   if(o.acc==='mask'){p.r(17,22,16,5,'#2a2438');p.r(17,22,16,1,'#e0453f')}
   if(o.acc==='band'){p.r(10,11,22,2,'#e0453f');p.l(9,12,3,17,2,'#e0453f')}
   if(o.acc==='crown'){p.r(14,4,13,3,gold);p.t(16,4,20,-2,24,4,gold);p.px(20,5,'#e0453f')}
-  if(o.weapon==='bow'){p.l(31,14,36,20,2,o.blade||'#b07a40');p.l(36,20,36,32,2,o.blade||'#b07a40');p.l(36,32,31,38,2,o.blade||'#b07a40');p.l(31,15,31,38,1,'#fff');p.l(26,27,37,27,1,'#ffc54d')}
+  if(o.acc==='chada'){p.r(11,7,19,3,gold);p.t(13,7,20,-6,27,7,gold);p.r(16,3,9,1,'#e0453f');p.px(20,6,'#3cffb0');p.t(9,8,10,2,14,8,gold);p.t(27,8,31,2,32,8,gold);p.r(10,14,2,5,gold)}
+  if(o.acc==='phones'){p.l(10,13,20,4,2,'#2a2f42');p.l(20,4,31,13,2,'#2a2f42');p.r(7,13,5,8,'#e0453f');p.r(8,15,2,4,'#fff')}
+  if(o.acc==='patch'){p.l(16,12,33,20,1,'#15101c');p.r(26,16,6,6,'#15101c')}
+  if(o.acc==='scarf'){p.r(13,26,15,4,'#e0453f');p.t(13,27,0,31,11,34,'#e0453f')}
+  if(o.weapon==='bolt'){p.l(31,40,34,26,2,'#8b5a32');p.t(36,6,28,21,35,19,'#ffe83a');p.t(33,30,32,17,39,17,'#ffe83a')}
+  else if(o.weapon==='vial'){p.r(32,20,4,6,'#c8f4ff');p.e(34,30,5,5,'#c8f4ff');p.e(34,31,4,3,'#9be020');p.r(32,18,4,3,'#8b5a32');p.px(36,14,'#9be020');p.px(32,11,'#9be020')}
+  else if(o.weapon==='hourglass'){p.l(33,22,31,40,2,'#8b5a32');p.r(28,7,12,2,gold);p.r(28,21,12,2,gold);p.t(29,9,39,9,34,15,'#d8f4ff');p.t(29,21,39,21,34,14,'#d8f4ff');p.t(31,21,37,21,34,17,'#f4d070')}
+  else if(o.weapon==='planet'){p.l(33,18,31,40,2,'#59607a');p.e(34,12,5,5,o.eye);p.l(26,15,42,9,1,'#ffe9a0');p.px(32,10,'#fff')}
+  else if(o.weapon==='lolli'){p.l(33,18,31,40,2,'#fff');p.e(34,11,7,7,'#ff5ac0');p.e(34,11,5,5,'#fff');p.e(34,11,3,3,'#3fd0ff');p.e(34,11,1,1,'#ffe14d')}
+  else if(o.weapon==='katana'){p.l(31,28,39,6,2,o.blade||'#eef6ff');p.l(29,27,34,30,2,'#15101c');p.l(31,29,28,37,2,'#c9362f')}
+  else if(o.weapon==='scythe'){p.l(34,8,31,40,2,'#3a2a40');p.t(35,7,18,2,30,13,o.blade||'#c8d4e8')}
+  else if(o.weapon==='gun'){p.r(28,27,12,5,'#59607a');p.r(28,31,4,5,'#3a2a22');p.r(38,28,2,2,'#5cf0ff')}
+  else if(o.weapon==='flute'){p.l(16,31,38,22,2,'#d8a860');[21,26,31].forEach((x,i)=>p.px(x,29-i*2,'#3a2414'))}
+  else if(o.weapon==='fan'){p.t(31,30,27,12,40,19,o.orb||'#ffd23f');p.l(31,30,28,14,1,'#c9362f');p.l(31,30,34,15,1,'#c9362f');p.l(31,30,39,20,1,'#c9362f')}
+  else if(o.weapon==='star'){p.l(33,14,31,38,2,'#ffb3e0');p.t(34,3,29,15,39,15,'#ffe14d');p.t(34,19,28,8,40,8,'#ffe14d')}
+  else if(o.weapon==='mic'){p.l(32,22,30,31,2,'#59607a');p.e(33,19,3,3,'#e8e8f8')}
+  else if(o.weapon==='fist'){p.r(30,27,8,7,'#c9362f');p.r(30,27,8,2,'#ff8a6a');p.r(28,29,2,4,'#fff')}
+  else if(o.weapon==='wand'){p.l(33,14,31,36,2,'#8b5a32');p.t(33,7,29,13,37,13,o.orb||'#8ff0ff');p.t(33,19,29,13,37,13,o.orb||'#8ff0ff')}
+  else if(o.weapon==='bow'){p.l(31,14,36,20,2,o.blade||'#b07a40');p.l(36,20,36,32,2,o.blade||'#b07a40');p.l(36,32,31,38,2,o.blade||'#b07a40');p.l(31,15,31,38,1,'#fff');p.l(26,27,37,27,1,'#ffc54d')}
   else if(o.weapon==='spear'){p.l(33,12,31,40,2,'#8b5a32');p.t(30,12,34,0,38,12,o.blade||'#dbe8ff');p.r(31,12,6,2,'#e0453f')}
   else if(o.weapon==='sword'){p.l(31,28,36,11,3,o.blade||'#dbe8ff');p.l(29,27,35,31,2,gold);p.l(30,31,29,35,2,'#6b3b23')}
   else{p.l(33,12,32,40,2,'#8b5a32');p.e(34,9,4,4,o.orb);p.r(32,7,2,2,'#fff')}
   p.l(24,28,30,30,3,o.cloth);p.r(30,30,3,3,skin);
 })}
-const ELS={fire:'🔥',water:'💧',leaf:'🍃',light:'✨',dark:'🌑',magic:'🔮',earth:'⛰️',wind:'🌪️'},BEATS={fire:'leaf',leaf:'water',water:'fire',light:'dark',dark:'light',earth:'magic',magic:'wind',wind:'earth'};
+const ELS={fire:'🔥',water:'💧',leaf:'🍃',light:'✨',dark:'🌑',magic:'🔮',earth:'⛰️',wind:'🌪️',thunder:'⚡',poison:'☠️',time:'⏳',cosmos:'🌌',candy:'🍭'},BEATS={fire:'leaf',leaf:'water',water:'fire',light:'dark',dark:'light',earth:'magic',magic:'wind',wind:'earth',thunder:['candy','water'],candy:['time','dark'],time:['cosmos','fire'],cosmos:['poison','light'],poison:['thunder','leaf']};
 const HEL={ton:'leaf',plew:'fire',tara:'water',mali:'fire',krai:'leaf',vari:'water',akni:'fire',kinn:'light',ram:'light'};
-const mult=(a,d)=>BEATS[a]===d?1.5:BEATS[d]===a?.7:1;
+const beats=(a,d)=>[].concat(BEATS[a]).includes(d);
+const mult=(a,d)=>beats(a,d)?1.5:beats(d,a)?.7:1;
 HEROES.forEach(o=>{o.img=heroArt(o);o.el=HEL[o.id]||o.el});
 
 const DRAW=(()=>{
@@ -1147,16 +1176,16 @@ async function summon(kind,n){
   summoning=false;
   skipBtn.replaceWith(btn('<strong>ตกลง</strong>',hr?teamMenu:weaponMenu));
 }
-const ELINFO={fire:['ไฟ','#ff6a30','ชนะป่า แพ้น้ำ'],water:['น้ำ','#3fb8ff','ชนะไฟ แพ้ป่า'],leaf:['ป่า','#63d65a','ชนะน้ำ แพ้ไฟ'],light:['แสง','#ffd75a','แสงกับเงาตีกันแรงทั้งคู่'],dark:['เงามืด','#a35cff','เงากับแสงตีกันแรงทั้งคู่'],magic:['เวทมนตร์','#ff6ad8','ชนะลม แพ้ดิน'],earth:['ดิน','#d89a40','ชนะเวทมนตร์ แพ้ลม'],wind:['ลม','#5ce8c0','ชนะดิน แพ้เวทมนตร์']};
+const ELINFO={thunder:['อสนี','#ffe83a','ชนะขนมหวานและน้ำ แพ้พิษ'],poison:['พิษ','#9be020','ชนะอสนีและป่า แพ้จักรวาล'],time:['กาลเวลา','#7ae0ff','ชนะจักรวาลและไฟ แพ้ขนมหวาน'],cosmos:['จักรวาล','#7a8aff','ชนะพิษและแสง แพ้กาลเวลา'],candy:['ขนมหวาน','#ff8ad0','ชนะกาลเวลาและเงา แพ้อสนี'],fire:['ไฟ','#ff6a30','ชนะป่า แพ้น้ำ'],water:['น้ำ','#3fb8ff','ชนะไฟ แพ้ป่า'],leaf:['ป่า','#63d65a','ชนะน้ำ แพ้ไฟ'],light:['แสง','#ffd75a','แสงกับเงาตีกันแรงทั้งคู่'],dark:['เงามืด','#a35cff','เงากับแสงตีกันแรงทั้งคู่'],magic:['เวทมนตร์','#ff6ad8','ชนะลม แพ้ดิน'],earth:['ดิน','#d89a40','ชนะเวทมนตร์ แพ้ลม'],wind:['ลม','#5ce8c0','ชนะดิน แพ้เวทมนตร์']};
 /* ---- card pack: drag across the dotted line to cut it open ---- */
 const snd=fn=>{if(audio&&save.sfx!==false)try{fn()}catch(e){}};
 const PACK_COL=['#7fb8ff','#d27bff','#ff8ad8','#ffd23f','#ffffff'];
-function openPack(best,n,hr){return new Promise(done=>{
+function openPack(best,n,hr,pk){return new Promise(done=>{
   /* the wrapper art is picked at random so it never gives the result away */
-  const art=hr?imgOf(pick(['indra','asura','thep','narai','mekala','chan']),0):wImg(wdef(pick(['chakra','thunder','diamond'])));
-  const face=`<div class="pkface ${hr?'':'wpn'}"><div class="pkseal t"></div><div class="pklogo"><em>หิมพานต์</em><small>TRADING CARD GAME</small></div>
+  const art=hr?imgOf(pick(pk?pk.face:['indra','asura','thep','narai','mekala','chan']),0):wImg(wdef(pick(['chakra','thunder','diamond'])));
+  const face=`<div class="pkface ${hr?'':'wpn'}" style="${pk?'filter:hue-rotate('+pk.hue+'deg)':''}"><div class="pkseal t"></div><div class="pklogo"><em>หิมพานต์</em><small>TRADING CARD GAME</small></div>
     <div class="pkart"><i></i><img src="${art}" alt=""></div>
-    <div class="pkname">${hr?'ชุดอัญเชิญวีรชน':'ชุดศาสตราวุธ'}</div>
+    <div class="pkname">${pk?pk.name:hr?'ชุดอัญเชิญวีรชน':'ชุดศาสตราวุธ'}</div>
     <div class="pkfoot"><b>${n} ใบ</b><span>${hr?'BOOSTER PACK':'WEAPON PACK'}</span><u></u></div><div class="pkseal b"></div><div class="pkfoil"></div></div>`;
   /* jagged edges: crimped seals top and bottom, and one torn line shared by the strip and the pouch */
   const teeth=28,N=12,per=3,cuts=Array.from({length:N*per+1},(_,i)=>[i*100/(N*per),20+(i%2?.7:-.5)+Math.random()*.6]);
@@ -1288,7 +1317,7 @@ function teamMenu(){
   const order=btn(dexDown?'<strong>เรียง Rank: สูง → ต่ำ</strong>':'<strong>เรียง Rank: ต่ำ → สูง</strong>',()=>{dexDown=!dexDown;const y=$('over').scrollTop;teamMenu();$('over').scrollTop=y});
   ['ทั้งหมด','ที่มี','SEC','UR','SSR+','SSR','SR','RR','R','N','C'].forEach(t=>{const b=btn(t,()=>{dexTab=t;const y=$('over').scrollTop;teamMenu();$('over').scrollTop=y});b.classList.toggle('on',dexTab===t);tabs.append(b)});
   [...HEROES].filter(o=>dexTab==='ทั้งหมด'||(dexTab==='ที่มี'?save.own[o.id]:o.rank===dexTab)).sort((a,b)=>{const at=o=>{const i=save.team.indexOf(o.id);return i<0?9:i};return at(a)-at(b)||!!save.own[b.id]-!!save.own[a.id]||(dexDown?1:-1)*(RI[b.rank]-RI[a.rank])||(save.own[b.id]||0)-(save.own[a.id]||0)}).forEach(o=>{
-    const has=save.own[o.id],n=save.team.indexOf(o.id),c=card(o,(canStar(o.id)?'<b class="upstar">⭐ อัปดาวได้</b><br>':'')+(n>=0?'<b>✔ ตัวที่ '+(n+1)+'</b><br>':'')+(has?o.desc:'ยังไม่มี'),'button');
+    const has=save.own[o.id],n=save.team.indexOf(o.id),c=card(o,(canStar(o.id)?'<b class="upstar">⭐ อัปดาวได้</b><br>':'')+(n>=0?'<b>✔ ตัวที่ '+(n+1)+'</b><br>':'')+(has?o.desc:o.pack?'ยังไม่มี · '+PACKS[o.pack].name:'ยังไม่มี'),'button');
     c.style.animation='none';if(!has)c.classList.add('none');
     if(n>=0)c.classList.add('sel');
     c.onclick=()=>{const y=$('over').scrollTop,was=save.team.join();heroCard(o.id,()=>{teamMenu();if(save.team.join()===was)$('over').scrollTop=y;else $('box').querySelector('.slots').scrollIntoView()})};
@@ -1296,6 +1325,7 @@ function teamMenu(){
   });
   screen('กาชาฮีโร่ · '+HEROES.filter(o=>save.own[o.id]).length+'/'+HEROES.length,'',[
     el2('details','odds',`<summary>ดูอัตราสุ่ม · การันตีอีก ${PITY-save.pity} ครั้ง</summary><p>UR 0.2% · SSR+ 0.8% · SSR 3% · SR 10% · RR 12% · R 22% · N 27% · C 25% · การันตี SSR ขึ้นไปใน ${PITY-save.pity} ครั้ง · ตัวซ้ำเก็บไว้กดอัปดาว (สูงสุด ★6)</p><p>SECRET มีเลขรัน: 1/1 โอกาส 0.01% · ชุด /10 0.05% · ชุด /25 สองตัว ตัวละ 0.12% · /50 0.2% · /100 0.4% · /1000 1.2%</p><p>✨ ร่างพิเศษ: ชายนี 4% (+10%) · ตัวทอง 1.5% (+20%) · ตัวเพชร 0.4% (+35%)</p>`),
+    packEntry(),
     gachaRow('hero',100,900),
     el2('p','','ทีมของคุณ'),slots,say2(`จัดทีม ${save.team.length}/3 · แตะตัวละครเพื่อดูการ์ดและจัดทีม · เปลี่ยนทีมแล้วเริ่มดันเจียนใหม่`),order,tabs,grid,backBtn()]);
 }
@@ -11026,11 +11056,13 @@ const PFX=(()=>{
   }
   return{play,clear:()=>{list.length=0;g.clearRect(0,0,W,H)},busy:()=>list.length};
 })();
-const ELPAL={fire:'fire',water:'water',leaf:'leaf',light:'holy',dark:'shadow',magic:'arcane',earth:'earth',wind:'heal'};
+const ELPAL={thunder:'electric',poison:'poison',time:'arcane',cosmos:'shadow',candy:'candy',fire:'fire',water:'water',leaf:'leaf',light:'holy',dark:'shadow',magic:'arcane',earth:'earth',wind:'heal'};
 const FEET=256,HX=88,FX=276;
 const spark=(x,y,pal,flip)=>PFX.play('hit-spark',x,y+40,{pal,flip},1);
 const ULT={ngao:'กระซิบเงา',dek:'ศรรัตติกาล',kali:'หอกอเวจี',mon:'คำสาปราตรีนิรันดร์',phaya:'กลืนแสงสิ้นโลก',rahu:'อมจันทร์ดับตะวัน',mod:'ไพ่ยิปซีปลิว',wet:'อักขระเรืองแสง',monta:'วงเวทพันชั้น',yantra:'ยันต์เก้ายอด',maya:'มิติมายาแตกสลาย',ruesi:'ดวงตาเบิกจักรวาล',din:'ก้อนดินถล่ม',sila:'กำแพงหินกระแทก',phu:'ภูเขาทลาย',thoranee:'บีบมวยผมท่วมทัพ',bhumi:'แผ่นดินแยก',ananda:'ปฐพีพิโรธ',lom:'ใบพัดน้อย',pew:'ดาบลมกรด',phayu:'ตาพายุหมุน',nok2:'ขนนกพันคม',phai:'มรุตถล่มฟ้า',wayuthep:'มหาวาตภัยสวรรค์',dam:'เคียวเกี่ยวรวง',kai:'ตะหลิวไร้เทียมทาน',pla:'แหพิฆาตปลา',som:'สากสะเทือนครก',bun:'ขันน้ำมนต์กระเซ็น',ooy:'หนังสติ๊กหวานเจี๊ยบ',tan:'ควันโขมง',nam:'หยดน้ำใส',mot:'กองทัพมด',bai:'ใบตองห่อฟ้า',koy:'มีดน้อยวารี',ped2:'ก้าบก้าบพิฆาต',chai:'ดาบชัยโย',nin:'ศรเงาน้ำ',jan:'กลิ่นจันทร์กำจาย',pao:'เพลงปี่สะกดป่า',klai:'หอกไม้สัก',fah:'คมฟ้าคราม',ying:'ศรไฟคู่',kom:'ประกายคมดาบ',mai:'ธนูกฤษณา',sai:'กระแสชลเชี่ยว',rung:'สะพานรุ้งเจ็ดสี',bom:'ดินปืนโบราณ',sua:'กรงเล็บพยัคฆ์',nok:'แพนหางพันตา',chaba:'ชบาเพลิงบาน',hin:'ผาถล่ม',kled:'เกล็ดน้ำแข็งโปรย',yod:'ธงชัยโบกสะบัด',mint:'คาถาใบสะระแหน่',dan:'กริชสมุทร',praew:'แพรไหมรัดดาว',met:'ตำราสายลม',rod:'ศรลอบพราง',kwan:'รวงทองพัดพา',loy:'ประทีปลอยนที',khun:'ทัพหน้าตะลุย',tiya:'ตะวันแดงผ่าเมฆ',nil:'หอกนิลมหาสมุทร',sroi:'สร้อยดาราร่วง',yang:'รากยางรัดภพ',phen:'จันทร์เพ็ญเจาะใจ',krut:'ปีกครุฑกวาดลาน',kaem:'ฟองแก้วพิทักษ์',dong:'ศรอาบยาพง',chat:'ฉัตรทองครอบฟ้า',lek:'คมเหล็กไหลเย็น',ratri:'ม่านราตรีกลืนแสง',suriya:'หอกตะวันระเบิด',thara:'ธนูสายธารสวรรค์',phong:'ราชันป่าตื่น',wichan:'มนตร์วิชชาพันบท',kinnari:'ระบำปีกกินรี',singha:'สิงห์ทมิฬขย้ำ',nang:'เสียงเพลงก้นสมุทร',nakrob:'ดาบแสงพันเล่ม',yommarat:'บัญชีมรณะ',phra:'จักรเพลิงกุมาร',mani:'เมฆแก้วถล่มฟ้า',vana:'ป่าทั้งป่าตื่นรู้',garun:'ครุฑราชันโฉบ',anan:'อนันตนาคราชตื่น',isuan:'เนตรที่สามเปิด',lakshmi:'บัวทองประทานพร',phrom:'สี่พักตร์พิพากษา',jook:'ดาบไม้ลูกผู้ชาย',porn:'จอบพลิกปฐพี',kao:'ประกายไฟน้อย',noi:'ศรใบไม้ปลิว',tong:'ดาบทองผ่าฟ้า',fon:'ฝนทิพย์ชโลมใจ',ped:'หอกศิลาแลง',saen:'คมเพลิงแสนเล่ม',rin:'ศรวารีหมื่นสาย',kluay:'บุปผาพฤกษาคลั่ง',arun:'รุ่งอรุณพิฆาต',khem:'เข็มทองทะลวงฟ้า',phet:'ศรเพชรสังหาร',hanu:'คทาเผือกถล่มภพ',ice:'นิรันดร์เหมันต์',asura:'โลกันตร์กลืนสุริยัน',thep:'บัญชาสวรรค์รัตนะ',nakee:'มรกตนาคราช',ninja:'เงาจันทร์ร้อยคม',scout:'ศรนำทางหิมพานต์',zero:'ดับสูญปฐมกาล',fox:'เก้าเพลิงมายา',star:'ฝนดาวจักรราศี',gear:'ปืนใหญ่โบราณกาล',ton:'ดาบไพรพิทักษ์',plew:'กงล้อเพลิง',tara:'คลื่นธาราซัด',mali:'กลีบมะลิพันคม',krai:'เขี้ยวพยัคฆ์ไพร',vari:'มหาวารีโอบ',akni:'อัคคีผลาญโลก',kinn:'ระบำจันทร์เสี้ยว',ram:'สุริยันผ่าฟ้า',bua:'บัวบานสะพรั่ง',mek:'ศรฝนพันสาย',dao:'ศรดาวตก',sing:'สิงหคำรามทลายผา',muk:'หอกมุกสมุทร',kan:'รัตติกาลพันเงา',wayu:'วายุพิฆาต',manee:'นาคราชพ่นสมุทร',narai:'จักรวาลอวตาร',mekala:'อสนีบาตดวงแก้ว',tosa:'สิบเศียรคำรณ',sage:'สมการทลายมิติ',indra:'วชิราสายฟ้าฟาด',chan:'จันทราพิพากษา',hong:'หงส์อัคคีคืนชีพ'};
-const PERK={fire:['เผาไหม้ซ้ำ','#ff6a30'],water:['ฟื้นทั้งทีม 15%','#3fb8ff'],leaf:['ฟื้นตัวเอง 30%','#63d65a'],light:['ฟื้นตัวเอง 15% ได้พลังเต็ม','#ffd75a'],dark:['ดูดชีวิต 35% ของดาเมจ','#a35cff'],magic:['พลังเต็ม เกจท่าไม้ตาย +40%','#ff6ad8'],earth:['ทีมฟื้น 10% ได้เกราะหิน','#d89a40'],wind:['ฟันซ้ำอีก 30%','#5ce8c0']};
+Object.assign(ULT,{xth0:'ประกายแรก',xth1:'กลองฟ้าลั่น',xth2:'วิ่งทะลุเสียง',xth3:'ช็อตแสนโวลต์',xth4:'แก้วมณีล่อแก้ว',xth5:'ขวานเพชรเขวี้ยงฟ้า',xth6:'หนึ่งดาบฟ้าผ่า',xth7:'สนามแม่เหล็กมรณะ',xth8:'เก้าสายฟ้าพิพากษา',xth9:'วันสิ้นฟ้า',xpo0:'สปอร์ฟุ้ง',xpo1:'คางคกพ่นหมอก',xpo2:'สูตรลับระเบิดปอด',xpo3:'ใยพิษแปดขา',xpo4:'แม่เบี้ยสังหาร',xpo5:'ม่านหมอกดำ',xpo6:'หนามพันพิษ',xpo7:'พันเข็มไร้เสียง',xpo8:'พิษเจ็ดเศียร',xpo9:'สวรรค์เขียวเน่า',xti0:'ติ๊กต่อก',xti1:'ทรายไหลย้อน',xti2:'จดหมายจากพรุ่งนี้',xti3:'ย้อนสามวินาที',xti4:'เฟืองบดมิติ',xti5:'เข็มยาวตัดวัน',xti6:'กงล้อศตวรรษ',xti7:'ดูดวันคืน',xti8:'โลกหยุดหมุน',xti9:'จุดจบของทุกวินาที',xco0:'ดาวตกขอพร',xco1:'ลำแสงกลับบ้าน',xco2:'แรงโน้มถ่วงศูนย์',xco3:'ห่วงดาวเสาร์',xco4:'หมอกดาราเกิดใหม่',xco5:'หางดาวเฉือนฟ้า',xco6:'จันทร์เต็มดวงกดทับ',xco7:'ธนูเข็มขัดนายพราน',xco8:'กาแล็กซีถล่ม',xco9:'ปฐมระเบิด',xca0:'หยอดทองฝนหวาน',xca1:'ปุยสายไหมรัด',xca2:'เตาครกระเบิด',xca3:'คลื่นกะทิ',xca4:'ดาบมะม่วงสุก',xca5:'ลูกชุบลวงตา',xca6:'บัวลอยยักษ์กลิ้ง',xca7:'เพลงหวานละลายใจ',xca8:'ตาข่ายทองพันชั้น',xca9:'สำรับทิพย์ล้างโลก'});
+Object.assign(ULT,{g_kuman:'ของเล่นพลีชีพ',g_kwak:'กวักเงินกวักทอง',g_phi:'หลอกให้ตกใจ',g_ram:'รำเรียกวิญญาณ',g_ruen:'พรเจ้าที่',g_hang:'กระด้งพายุ',g_takien:'รากเฮี้ยน',g_pop:'เขมือบเงา',g_nak:'มือยาวตามรัก',g_mordu:'ตะปูอาคม',g_yom:'บัญชีมรณะ',l_sri:'ปัญญาพลิกโลก',l_uay:'ปลาบู่ทองคุ้มครอง',l_chang:'ทุ่มสมบัติ',l_krai:'หอกสัตตโลหะ',l_kaew:'อีโต้วิเศษ',l_sin:'กำลังสมุทร',l_sud:'ม้านิลมังกร',l_chala:'จระเข้ฟาดหาง',l_ngueak:'บทเพลงใต้คลื่น',l_mano:'ระบำบูชายัญ',l_lak:'ศรพรหมาสตร์',l_khun:'ดาบฟ้าฟื้น',l_aphai:'เพลงปี่สะกดทัพ',l_sang:'ร่ายมนต์มหาจินดา',l_sida:'สัตย์อธิษฐานลุยไฟ',l_ram:'ศรพระรามพลิกฟ้า',l_samut:'อสูรคลั่งมหาสมุทร',l_hanu:'หาวเป็นดาวเป็นเดือน',a_sora:'ฟันลมฝึกหัด',a_mina:'น้ำซุปเดือด',a_ken:'หมัดตรงหัวใจ',a_ryu:'แยกเงาสามร่าง',a_hana:'คอนเสิร์ตพลังใจ',a_ren:'กระสุนดาวหาง',a_aki:'พันดาบราตรี',a_luna:'ลำแสงดาราหัวใจ',a_rei:'ปืนใหญ่เรือเหาะ',a_neo:'หมัดจรวดจักรกล',a_kuro:'เคียวผ่าปรโลก',a_mika:'ธนูอสนีบาต',a_kai:'มังกรเพลิงคำราม',a_bell:'ประกาศิตจอมมาร',a_hayate:'ดาบเดียวตัดฟ้า',a_arin:'แสงดาบจบสงคราม',k_kaew:'กำแพงแก้ว',k_kala:'พายุปีกกาแล',k_mek:'บัลลังก์เมฆถล่ม',k_erawan:'ช้างสามเศียรเหยียบภพ',k_raja:'ราชโองการแห่งป่า'});
+const PERK={thunder:['ฟ้าผ่าซ้ำ 30%','#ffe83a'],poison:['ติดพิษ 4 ตา','#9be020'],time:['หยุดเวลาศัตรู 1 ตา','#7ae0ff'],cosmos:['ดาเมจเพิ่มอีก 25%','#7a8aff'],candy:['ฟื้นทั้งทีม 20%','#ff8ad0'],fire:['เผาไหม้ซ้ำ','#ff6a30'],water:['ฟื้นทั้งทีม 15%','#3fb8ff'],leaf:['ฟื้นตัวเอง 30%','#63d65a'],light:['ฟื้นตัวเอง 15% ได้พลังเต็ม','#ffd75a'],dark:['ดูดชีวิต 35% ของดาเมจ','#a35cff'],magic:['พลังเต็ม เกจท่าไม้ตาย +40%','#ff6ad8'],earth:['ทีมฟื้น 10% ได้เกราะหิน','#d89a40'],wind:['ฟันซ้ำอีก 30%','#5ce8c0']};
 const ultDamage=u=>Math.round((15+u.bonus)*(3+RI[hero(u.id).rank]*.5));
 const gain_ult=n=>h.ult=Math.min(100,h.ult+n);
 const weaponType=u=>{const w=wep(save.eq[u.id]);return hero(u.id).custom?'staff':w?wdef(w.id).type:hero(u.id).weapon};
@@ -11089,6 +11121,11 @@ async function ultFx(){
   else if(el_==='magic'){PFX.play('magic-circle-cast',HX,FEET,{},1.8);PFX.play('star-fall',FX,FEET,{},1.6)}
   else if(el_==='earth')PFX.play('quake',FX,FEET,{},1.6);
   else if(el_==='wind')PFX.play('tornado',FX,FEET,{},1.7);
+  else if(el_==='thunder'){PFX.play('lightning-strike',FX,FEET,{},1.6);PFX.play('lightning-strike',FX-40,FEET,{},2.2)}
+  else if(el_==='poison'){PFX.play('acid-splash',FX,FEET,{},1.4);PFX.play('acid-splash',FX-30,FEET,{},1.9)}
+  else if(el_==='time'){PFX.play('magic-circle-cast',FX,FEET,{},1.4);PFX.play('implosion',FX,FEET,{},1.6)}
+  else if(el_==='cosmos'){PFX.play('implosion',FX,FEET,{},1.3);PFX.play('meteor',FX,FEET,{pal:'shadow'},2.2)}
+  else if(el_==='candy'){PFX.play('star-fall',FX,FEET,{pal:'candy'},1.5);PFX.play('healing-bloom',HX,FEET,{pal:'candy'},1.8)}
   else{PFX.play('holy-pillar',FX,FEET,{},2);PFX.play('smite',FX,FEET,{},2)}
   await wait(900);
   for(let i=0;i<4;i++){spark(250+rnd(-10,45),195+rnd(-30,30),ELPAL[h.el]);slash(250+rnd(-10,45),195+rnd(-30,30),i%2?'#fff':c);struck('foe');shake();beep([160-i*10,90]);await wait(110)}
@@ -11106,6 +11143,11 @@ async function ultimate(){
   else if(h.el==='dark'){const v=Math.min(h.max-h.hp,Math.round(d*.35));h.hp+=v;burst(88,200,c_(h),18);num(88,'+'+v,c_(h))}
   else if(h.el==='magic'){h.mp=5;h.ult=Math.min(100,h.ult+40);burst(88,200,c_(h),18);num(88,'พลังเต็ม',c_(h),24)}
   else if(h.el==='earth'){team.forEach(u=>{if(u.hp>0)u.hp=Math.min(u.max,u.hp+Math.round(u.max*.1))});h.shield=1;burst(88,200,c_(h),18);num(88,'เกราะหิน',c_(h),24)}
+  else if(h.el==='thunder'&&f.hp>0){const b=Math.min(f.hp,Math.round(d*.3));f.hp-=b;PFX.play('lightning-strike',FX,FEET,{},2.2);struck('foe');num(300,b,c_(h),30)}
+  else if(h.el==='poison'&&f.hp>0){f.venom=4;num(280,'ติดพิษ',c_(h),26)}
+  else if(h.el==='time'&&f.hp>0){f.stun=1;num(280,'หยุดเวลา',c_(h),26)}
+  else if(h.el==='cosmos'&&f.hp>0){const b=Math.min(f.hp,Math.round(d*.25));f.hp-=b;PFX.play('implosion',FX,FEET,{},1.8);struck('foe');num(300,b,c_(h),30)}
+  else if(h.el==='candy'){team.forEach(u=>{if(u.hp>0)u.hp=Math.min(u.max,u.hp+Math.round(u.max*.2))});h.poison=0;num(88,'หวานชื่นใจ',c_(h),24)}
   else if(h.el==='wind'&&f.hp>0){const b=Math.min(f.hp,Math.round(d*.3));f.hp-=b;PFX.play('spin-slash',FX-30,FEET,{},1.8);struck('foe');num(300,b,c_(h),30)}
   draw();await wait(500);
 }
@@ -11361,7 +11403,7 @@ function choose(){
   act(h.mp>=h.cost?'big':'atk');
 }
 setInterval(()=>{
-  if(!auto||inTown||document.querySelector('.ult,.cut,.rs,.pk,.bx,.vx,.lx,.sk,.talk,.coach,.drum'))return autoWait=0;
+  if(!auto||inTown||document.querySelector('.ult,.uc,.cut,.rs,.pk,.bx,.vx,.lx,.sk,.talk,.coach,.drum'))return autoWait=0;
   const over=$('over');
   if(!over.hidden){
     const kind=over.dataset.auto;if(!kind||++autoWait<4)return;
@@ -11393,7 +11435,7 @@ function healSave(){
 }
 healSave();
 function recover(){
-  summoning=false;document.querySelectorAll('.cut,.ult,.flash,.rs,.pk,.bx,.vx,.dx,.lx,.sk,.talk,.wipe,.coach,.drum').forEach(e=>e.remove());
+  summoning=false;document.querySelectorAll('.cut,.ult,.uc,.flash,.rs,.pk,.bx,.vx,.dx,.lx,.sk,.talk,.wipe,.coach,.drum').forEach(e=>e.remove());
   if(typeof auto!=='undefined'&&auto){auto=false;tools()}
   if(busy){busy=false;try{draw()}catch(e){}}
   if(!$('over').hidden&&!$('box').querySelector('button'))$('box').append(btn('<strong>กลับ</strong>',closeMenu));
@@ -12118,6 +12160,11 @@ function questMenu(msg){
 $('b-quest').onclick=()=>{if(!busy)questMenu()};
 /* ===== element skills: one per element, on a cooldown ===== */
 const SKILL={
+  thunder:['ฟ้าผ่าลูกโซ่','ฟาด 2 ครั้ง อาจทำให้ชะงัก','lightning-strike'],
+  poison:['หมอกพิษ','ดาเมจ + ติดพิษ 4 ตา','acid-splash'],
+  time:['หยุดเวลา','ศัตรูหยุด 1 ตา เกจ +25%','magic-circle-cast'],
+  cosmos:['หลุมดำ','ดาเมจหนักมาก','implosion'],
+  candy:['ฝนลูกกวาด','ดาเมจ + ฟื้นทีม 12%','star-fall'],
   fire:['เพลิงลาม','ดาเมจ + เผา 3 ตา','flame-pillar'],
   water:['ม่านธารา','ฟื้นทั้งทีม 20% แก้พิษ','healing-bloom'],
   leaf:['รากพันธนาการ','ดาเมจ + ศัตรูขยับไม่ได้','root-snare'],
@@ -12147,6 +12194,11 @@ async function useSkill(){
   else if(el==='dark'){const d=await skillHit(1.5,c),v=Math.min(h.max-h.hp,Math.round(d*.5));h.hp+=v;if(v)num(88,'+'+v,'#54d69a',22)}
   else if(el==='magic'){for(let i=0;i<3;i++){await skillHit(.6,c);if(id!==run)return}}
   else if(el==='earth'){await skillHit(.7,c);h.shield=1}
+  else if(el==='thunder'){for(let i=0;i<2;i++){await skillHit(.9,c);if(id!==run)return}if(Math.random()<.35)f.stun=1}
+  else if(el==='poison'){await skillHit(.6,c);f.venom=4}
+  else if(el==='time'){await skillHit(.7,c);f.stun=1;h.ult=Math.min(100,h.ult+25)}
+  else if(el==='cosmos'){await skillHit(2,c)}
+  else if(el==='candy'){await skillHit(.8,c);team.forEach(u=>{if(u.hp>0)u.hp=Math.min(u.max,u.hp+Math.round(u.max*.12))});sfx('heal');num(88,'หวานชื่นใจ',c,22)}
   else{for(let i=0;i<2;i++){PFX.play('sword-slash',FX-40,FEET,{},1.8);await skillHit(.75,c);if(id!==run)return}h.dodge=1}
   if(id!==run)return;
   shake();draw();await wait(350);if(id!==run)return;
@@ -12597,6 +12649,138 @@ $('b-ny').hidden=!nyOn();
 skin($('b-ny'));
 {const festTown=goTown;goTown=function(...a){festTown.apply(this,a);luckBtn();$('b-ny').hidden=!nyOn()}}
 {const freeTown=goTown;goTown=function(...a){busy=false;['town','dg','team','wp','pvp'].forEach(k=>$('n-'+k).disabled=false);return freeTown.apply(this,a)}}
+
+/* ===== card packs: own price, own pool, own odds ===== */
+const PACKS={
+ dim:{name:'ซองมิติพิศวง',tag:'ธาตุใหม่: อสนี พิษ กาลเวลา จักรวาล ขนมหวาน',one:200,ten:1800,hue:300,min:'SR',face:['xth9','xti8','xco9'],odds:{R:40,RR:30,SR:20,SSR:7,'SSR+':2.4,UR:.6}},
+ ghost:{name:'ซองตำนานผีไทย',tag:'ราคาประหยัด ลุ้นของดีแบบถูกๆ',one:60,ten:540,hue:150,min:'RR',face:['g_yom','g_mordu','g_nak'],odds:{C:35,N:30,R:20,RR:10,SR:4.3,SSR:.7}},
+ lit:{name:'ซองวรรณคดีไทย',tag:'พระราม ขุนแผน หนุมาน และชาววรรณคดี',one:150,ten:1350,hue:0,min:'SR',face:['l_hanu','l_ram','l_samut'],odds:{R:40,RR:30,SR:20,SSR:7,'SSR+':2.4,UR:.6}},
+ anime:{name:'ซองนักล่าอนิเมะ',tag:'ตัวละครสไตล์อนิเมะ ออกแบบใหม่ทั้งหมด',one:150,ten:1350,hue:250,min:'SR',face:['a_arin','a_bell','a_hayate'],odds:{R:40,RR:30,SR:20,SSR:7,'SSR+':2.4,UR:.6}},
+ king:{name:'ซองราชันย์ทองคำ',tag:'แพงสุด โหดสุด ไม่มีตัวต่ำกว่า SR',one:500,ten:4500,hue:40,min:'SSR+',face:['k_erawan','k_raja','k_mek'],odds:{SR:52,SSR:31,'SSR+':13,UR:4}}
+};
+const packPool=(k,rank)=>HEROES.filter(o=>o.rank===rank&&(k==='king'?['king','lit','anime','dim'].includes(o.pack):o.pack===k));
+function packRank(k,min){
+  const list=Object.entries(PACKS[k].odds).filter(([r])=>!min||RI[r]>=RI[min]);
+  let x=Math.random()*list.reduce((a,[,w])=>a+w,0);
+  for(const [r,w] of list)if((x-=w)<0)return r;
+  return list[list.length-1][0];
+}
+function packPull(k,min){
+  const o=pick(packPool(k,packRank(k,min))),had=save.own[o.id]||0;
+  let note='ใหม่!';
+  if(!had)save.own[o.id]=1;
+  else if(dupOf(o.id)>=dupLeft(o.id)){save.gems+=30;note='ครบแล้ว +30💎'}
+  else{(save.dup||(save.dup={}))[o.id]=dupOf(o.id)+1;note=dupOf(o.id)>=dupNeed(o.id)?'ตัวซ้ำ! อัปดาวได้แล้ว':'ตัวซ้ำ '+dupOf(o.id)+'/'+dupNeed(o.id)}
+  const form=rollForm();
+  if(form>formOf(o.id))(save.form||(save.form={}))[o.id]=form;
+  return{o,note,form};
+}
+async function buyPack(k,n){
+  const pk=PACKS[k],cost=n===10?pk.ten:pk.one;
+  if(summoning||save.gems<cost)return;
+  summoning=true;
+  try{
+    save.gems-=cost;
+    const res=[];let good=false;
+    for(let i=0;i<n;i++){const r=packPull(k,n===10&&i===9&&!good?pk.min:undefined);if(RI[r.o.rank]>=RI[pk.min])good=true;res.push(r)}
+    persist();
+    const heat=r=>{const t=RI[r.o.rank];return Math.max(t>=6?4:t>=5?3:t>=4?2:t>=3?1:0,r.form?r.form+1:0)};
+    screen(pk.name,'',[]);
+    await openPack(Math.max(...res.map(heat)),res.length,true,pk);
+    for(let i=0;i<res.length;i++){if(isRare(res[i]))await rareScene(res[i]);if(await cutscene(res[i],i,res.length))break}
+    const all=el2('div','grid');res.forEach(r=>{const c=card(r.o,r.note,'div',r.form);c.style.animation='none';all.append(c)});
+    const again=btn(`<strong>เปิดอีก ${n} ใบ</strong><span>💎 ${cost}</span>`,()=>buyPack(k,n));again.disabled=save.gems<cost;again.style.setProperty('--c1','#8e2a1c');
+    screen('ผลจาก'+pk.name,'',[all,again,btn('<strong>กลับร้านซอง</strong>',packMenu)]);skin($('box'));
+  }finally{summoning=false}
+}
+function packMenu(){
+  const list=Object.entries(PACKS).map(([k,pk])=>{
+    const box=el2('div','shoppack '+k,`<div class="spart">${pk.face.map(id=>`<img src="${imgOf(id,0)}" alt="">`).join('')}</div><h3>${pk.name}</h3><p>${pk.tag}</p>`);
+    const one=btn(`<strong>1 ใบ</strong><span>💎 ${pk.one}</span>`,()=>buyPack(k,1)),ten=btn(`<strong>10 ใบ</strong><span>💎 ${pk.ten} · การันตี ${pk.min}+</span>`,()=>buyPack(k,10));
+    one.disabled=save.gems<pk.one;ten.disabled=save.gems<pk.ten;one.style.setProperty('--c1','#8e2a1c');ten.style.setProperty('--c1','#a8641a');
+    const pool=HEROES.filter(o=>pk.odds[o.rank]&&packPool(k,o.rank).includes(o)).sort((a,b)=>RI[b.rank]-RI[a.rank]);
+    box.append(row(one,ten),el2('details','odds',`<summary>อัตราและตัวละคร · มีแล้ว ${pool.filter(o=>save.own[o.id]).length}/${pool.length}</summary><p>${Object.entries(pk.odds).reverse().map(([r,w])=>r+' '+w+'%').join(' · ')}</p><p>${pool.map(o=>(save.own[o.id]?'✔ ':'')+o.name+' ('+o.rank+')').join(' · ')}</p>`));
+    return box;
+  });
+  screen('🎴 ร้านซองการ์ด','มีเพชร 💎 '+save.gems,[...list,btn('<strong>กลับ</strong>',teamMenu)]);skin($('box'));
+}
+function packEntry(){const b=btn('<strong>🎴 ร้านซองการ์ด</strong><span>มิติพิศวง · ผีไทย · วรรณคดี · อนิเมะ · ราชันย์</span>',packMenu);b.style.setProperty('--c1','#5a2a7a');return b}
+/* ===== five strange elements: icons, venom, and a cinematic ultimate each ===== */
+Object.assign(ICON,{
+ bolt:p=>{p.t(11,0,3,9,9,8,'#ffe83a');p.t(5,16,7,7,13,7,'#ffc020')},
+ venom:p=>{p.e(8,10,5,4,'#9be020');p.t(4,9,8,1,12,9,'#9be020');p.r(5,9,2,3,'#14300a');p.r(10,9,2,3,'#14300a')},
+ glass:p=>{p.r(3,1,11,2,G);p.r(3,13,11,2,G);p.t(4,3,13,3,8,8,'#d8f4ff');p.t(4,13,13,13,8,7,'#d8f4ff');p.t(6,13,11,13,8,10,'#f4d070')},
+ galaxy:p=>{p.e(8,8,7,7,'#1a1c50');p.e(8,8,3,3,'#7a8aff');p.l(1,11,15,5,1,'#e0c0ff');p.px(4,4,'#fff');p.px(12,12,'#fff');p.px(11,3,'#ffe14d')},
+ candy:p=>{p.l(8,9,8,15,2,'#fff');p.e(8,6,5,5,'#ff5ac0');p.e(8,6,3,3,'#fff');p.e(8,6,1,1,'#3fd0ff')}
+});
+Object.assign(SYM,{'⚡':'bolt','☠':'venom','⏳':'glass','🌌':'galaxy','🍭':'candy'});
+const foeTurnVenom=foeTurn;
+foeTurn=async function(guard){
+  if(f.venom>0){f.venom--;const d=Math.min(f.hp,Math.max(1,Math.round((7+h.bonus*.45)*mult('poison',f.el))));f.hp-=d;PFX.play('acid-splash',FX,FEET,{},2.6);num(300,'พิษ '+d,'#b8f040',26);draw();await wait(400);if(f.hp<=0)return}
+  await foeTurnVenom(guard);
+};
+function strangeScene(u){return new Promise(done=>{
+  const o=hero(u.id),el=u.el,col=ELINFO[el][1];
+  const s=el2('div','uc',`<canvas></canvas><img src="${u.img}" alt=""><div class="ucname"><small>ธาตุ${ELINFO[el][0]} · ${o.name}</small><b>${ULT[u.id]}</b></div>`);
+  s.style.setProperty('--e',col);document.body.append(s);
+  /* a third of the screen size keeps the drawing chunky and fast */
+  const cv=s.querySelector('canvas'),g=cv.getContext('2d'),W=cv.width=Math.ceil(innerWidth/3),H=cv.height=Math.ceil(innerHeight/3),cx=W/2,cy=H/2;
+  cv.style.imageRendering='pixelated';
+  const P=Array.from({length:70},(_,i)=>({x:Math.random()*W,y:Math.random()*H,v:.6+Math.random()*2.4,a:Math.random()*6.28,r:2+Math.random()*4,i}));
+  const circle=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+  const line=(x1,y1,x2,y2,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+  let bolts=[],next=0;
+  const scene={
+    thunder(t){
+      g.fillStyle=Math.sin(t*23)>.86?'#4a4a20':'#0a0a1c';g.fillRect(0,0,W,H);
+      for(const p of P){p.y=(p.y+p.v*5)%H;line(p.x,p.y,p.x-2,p.y+7,'#5a7ad0',1)}
+      if(t>next){next=t+.09;bolts=Array.from({length:t>1.2?4:2},()=>{let x=Math.random()*W,y=0;const a=[[x,y]];while(y<H){x+=(Math.random()-.5)*30;y+=8+Math.random()*20;a.push([x,y])}return a})}
+      for(const a of bolts)for(const [c,w] of [['#ffe83a',4],['#fff',1.5]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();a.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()}
+      for(let k=0;k<3;k++){g.strokeStyle='#ffe83a';g.lineWidth=2;g.beginPath();g.arc(cx,cy,((t*90+k*30)%90)+20,0,7);g.stroke()}
+    },
+    poison(t){
+      g.fillStyle='#0c1606';g.fillRect(0,0,W,H);
+      const top=Math.min(1,t/1.6);for(let x=0;x<W;x+=9){const len=(12+((x*37)%50))*top;g.fillStyle='#6aa010';g.fillRect(x,0,9,len);circle(x+4.5,len,4.5,'#6aa010')}
+      const sk=Math.min(1,Math.max(0,(t-.6)/.8));g.globalAlpha=sk*.8;circle(cx,cy-16,W*.3,'#9be020');g.fillStyle='#9be020';g.fillRect(cx-W*.16,cy,W*.32,W*.22);
+      circle(cx-W*.11,cy-18,W*.08,'#0c1606');circle(cx+W*.11,cy-18,W*.08,'#0c1606');for(let k=-2;k<3;k++){g.fillStyle='#0c1606';g.fillRect(cx+k*W*.055-1,cy+W*.1,2,W*.12)}g.globalAlpha=1;
+      const lv=H-Math.min(H*.3,t*H*.14);g.fillStyle='#4a7a08';g.fillRect(0,lv,W,H-lv);
+      for(const p of P){p.y-=p.v;if(p.y<0)p.y=H;g.strokeStyle='#c8ff50';g.lineWidth=1;g.beginPath();g.arc(p.x+Math.sin(t*4+p.a)*3,p.y,p.r,0,7);g.stroke()}
+    },
+    time(t){
+      const frozen=t>2;const k=frozen?2:t;
+      g.fillStyle=frozen?'#1c1c24':'#08142a';g.fillRect(0,0,W,H);
+      const ink=frozen?'#c8c8d8':'#7ae0ff',gold=frozen?'#e8e8e8':'#ffd23f',R=W*.44;
+      [[0,0,R*.55,1],[W,H,R*.7,-1],[W,H*.12,R*.4,-1.6]].forEach(([x,y,r,d])=>{for(let i=0;i<14;i++){const a=i/14*6.283+k*d;line(x,y,x+Math.cos(a)*r,y+Math.sin(a)*r,'#3a4a70',5)}circle(x,y,r*.72,'#22305a');circle(x,y,r*.2,'#08142a')});
+      g.lineWidth=4;g.strokeStyle=gold;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+      for(let i=0;i<12;i++){const a=i/12*6.283;line(cx+Math.cos(a)*R*.82,cy+Math.sin(a)*R*.82,cx+Math.cos(a)*R*.94,cy+Math.sin(a)*R*.94,ink,i%3?2:4)}
+      const spin=k*k*3.2;line(cx,cy,cx+Math.cos(spin-1.57)*R*.78,cy+Math.sin(spin-1.57)*R*.78,ink,3);line(cx,cy,cx+Math.cos(spin/12-1.57)*R*.5,cy+Math.sin(spin/12-1.57)*R*.5,gold,4);
+      for(const p of P){if(!frozen)p.y=(p.y+p.v*(t<1?1:-2)+H)%H;g.fillStyle=gold;g.fillRect(p.x,p.y,2,2)}
+      if(frozen){g.strokeStyle='#fff';g.lineWidth=1;for(let i=0;i<9;i++){const a=i*.7,d=Math.min(1,(t-2)*4)*W;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*d*.5+6,cy+Math.sin(a)*d*.5);g.lineTo(cx+Math.cos(a+.12)*d,cy+Math.sin(a+.12)*d);g.stroke()}}
+    },
+    cosmos(t){
+      g.fillStyle='#04041466';g.fillRect(0,0,W,H);
+      for(const p of P){const d0=((p.x*3+t*t*60*p.v)%(W*1.3))+4,a=p.a;line(cx+Math.cos(a)*d0,cy+Math.sin(a)*d0,cx+Math.cos(a)*d0*1.12,cy+Math.sin(a)*d0*1.12,p.i%5?'#cfd6ff':'#ffd23f',1)}
+      const r=Math.min(1,t/1.8)*W*.34;
+      for(let i=0;i<90;i++){const a=i*.42+t*5-i*.02,d=r*.6+i*r/70;circle(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.55,1.6,i%3?'#7a5ae0':'#ff8ae0')}
+      circle(cx,cy,r*.62,'#fff');circle(cx,cy,r*.56,'#000');
+      [[.9,9,'#e0a860'],[-1.3,6,'#5cd0ff'],[1.9,4,'#ff6a5a']].forEach(([v,sz,c],i)=>{const a=t*v+i*2,d=W*(.3+i*.08);circle(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.7,sz,c)});
+    },
+    candy(t){
+      const n=18;for(let i=0;i<n;i++){g.fillStyle=['#ff8ad0','#ffd1ec','#8fe0ff','#ffe98a'][i%4];g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,W+H,i/n*6.283+t,(i+1)/n*6.283+t);g.fill()}
+      circle(cx,cy,W*.4,'#fff6fbcc');
+      for(const p of P){p.y=(p.y+p.v*2.4)%(H+20);const x=p.x+Math.sin(t*3+p.a)*5,y=p.y-10,c=['#ff3f8e','#3fb8ff','#ffb020','#4fd070','#a35cff'][p.i%5];
+        if(p.i%3===0){line(x,y,x,y+p.r*3,'#fff',2);circle(x,y,p.r+1,c);circle(x,y,p.r*.5,'#fff')}
+        else{circle(x,y,p.r,c);g.fillStyle=c;g.beginPath();g.moveTo(x-p.r,y);g.lineTo(x-p.r*2,y-p.r);g.lineTo(x-p.r*2,y+p.r);g.moveTo(x+p.r,y);g.lineTo(x+p.r*2,y-p.r);g.lineTo(x+p.r*2,y+p.r);g.fill()}}
+    }
+  };
+  const born=performance.now();
+  (function frame(now){if(!s.isConnected)return;scene[el]((Math.max(0,now-born))/1000);requestAnimationFrame(frame)})(born);
+  beep([98,131]);later_(700,()=>{sfx('charge')});later_(1500,()=>{sfx('hit');beep({thunder:[1200,90],poison:[220,180,140],time:[880,880,440],cosmos:[60,45],candy:[523,659,784,1047]}[el])});later_(2700,()=>sfx('hit'));
+  let over=false;const end=()=>{if(over)return;over=true;s.remove();flash(col);done()};
+  s.onclick=()=>{if(performance.now()-born>500)end()};setTimeout(end,3200);
+})}
+const ultSceneOld=ultScene;
+ultScene=function(u=h){return ['thunder','poison','time','cosmos','candy'].includes(u.el)?strangeScene(u):ultSceneOld(u)};
 start();goTown();syncClaims();
 booted=true;questBadge();luckBtn();
 (async()=>{if(!save.tut)await tourTown();if(!daily().got&&inTown&&$('over').hidden)questMenu()})();
